@@ -1,0 +1,204 @@
+.sidebar {
+  width: 250px;
+  background: var(--surface, #fff);
+  color: var(--text-primary, #333);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  transition: width var(--transition-slow, 300ms ease);
+  z-index: 1000;
+  overflow-x: hidden;
+  border-right: 1px solid var(--border, #e2e8f0);
+  box-shadow: var(--shadow-md, 0 1px 3px rgba(0, 0, 0, 0.08));
+}
+
+.sidebar.closed {
+  width: 70px;
+}
+
+.sidebar-header {
+  padding: var(--spacing-xl, 20px);
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md, 12px);
+  font-size: var(--font-size-xl, 18px);
+  font-weight: 700;
+}
+
+.logo-icon {
+  font-size: var(--font-size-4xl, 28px);
+  background: var(--primary, #1976d2);
+  padding: var(--spacing-sm, 8px);
+  border-radius: var(--radius-lg, 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  white-space: nowrap;
+  color: var(--text-primary, #1e293b);
+  font-size: var(--font-size-2xl, 20px);
+}
+
+.search-menu {
+  padding: 16px 20px;
+  background: transparent;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.search-input-wrapper:focus-within .search-icon {
+  color: var(--primary, #1976d2);
+}
+
+.search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 16px 0 48px !important; /* Force 48px left padding */
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: var(--hover);
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  background: #fff;
+  border-color: var(--primary, #1976d2);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.1);
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.sidebar-nav {
+  padding: var(--spacing-md, 10px) 0;
+  overflow-y: auto;
+  height: calc(100vh - 180px);
+}
+
+.menu-section {
+  margin-bottom: var(--spacing-xl, 20px);
+}
+
+.section-title {
+  padding: var(--spacing-md, 10px) var(--spacing-xl, 20px);
+  font-size: var(--font-size-xs, 12px);
+  font-weight: 600;
+  color: var(--text-tertiary, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  margin: 2px 0;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg, 15px);
+  padding: var(--spacing-md, 12px) var(--spacing-xl, 20px);
+  color: var(--text-secondary, #475569);
+  text-decoration: none;
+  transition: all var(--transition-fast, 150ms ease);
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+.sidebar-nav a:hover {
+  background: var(--gray-100, #f1f5f9);
+  color: var(--primary, #1976d2);
+}
+
+.sidebar-nav a.active {
+  background: var(--info-light, #e3f2fd);
+  color: var(--primary, #1976d2);
+  border-left-color: var(--primary, #1976d2);
+  font-weight: 500;
+}
+
+.menu-icon {
+  font-size: var(--font-size-xl, 20px);
+  min-width: 24px;
+  text-align: center;
+}
+
+.menu-label {
+  white-space: nowrap;
+  font-size: var(--font-size-base, 14px);
+}
+
+.sidebar.closed .menu-label {
+  display: none;
+}
+
+.sidebar.closed .logo-text {
+  display: none;
+}
+
+.sidebar.closed .search-menu {
+  display: none;
+}
+
+.sidebar.closed .section-title {
+  display: none;
+}
+
+/* Scrollbar styling */
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: var(--hover);
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--gray-300, #cbd5e1);
+  border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400, #94a3b8);
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .sidebar-nav a:hover {
+  background: var(--gray-700, #334155);
+}
+
+[data-theme="dark"] .sidebar-nav a.active {
+  background: var(--gray-700, #334155);
+}
