@@ -3,12 +3,22 @@ import { retrieveData, removeData } from "./LocalConnection";
 
 /* ================= BASE URL ================= */
 let APL_LINK = "http://localhost:5050/";
-// APL_LINK = "https://loboridetemprary.onrender.com/";
+APL_LINK = "https://carefingernodejs.onrender.com/";
+
 let local_server_link_react = APL_LINK + "api/admin_link/";
 
 /* ================= ADMIN APIS ================= */
 const login_admin = local_server_link_react + "admin_login";
-const get_all_users = local_server_link_react + "get_all_users";
+const get_all_users = local_server_link_react + "users";
+const users_status = local_server_link_react + "user-status";
+
+
+
+
+
+/* ================= ADMIN APIS ================= */
+
+
 
 // City APIs
 const get_all_cities = local_server_link_react + "get_all_city";
@@ -55,7 +65,7 @@ const save_privacy_policy = local_server_link_react + "save_privacy_policy";
 const get_user_privacy = local_server_link_react + "get_user_privacy";
 const get_driver_privacy = local_server_link_react + "get_driver_privacy";
 /* ================= HELPERS ================= */
-const getFreshToken = () => retrieveData("lobo_admin_token");
+const getFreshToken = () => retrieveData("care_admin_token");
 
 /* ================= POST (FORM DATA) ================= */
 const server_post_data = async (url_for, form_data = new FormData()) => {
@@ -110,6 +120,7 @@ export {
   server_post_json,
   login_admin,
   get_all_users,
+  users_status,
   get_all_cities,
   delete_city_endpoint,
   create_city_endpoint,

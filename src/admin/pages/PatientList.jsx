@@ -1,131 +1,265 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 
-// MUI Dialog
+// ================= MUI =================
 import {
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
   Button,
+  Switch,
 } from "@mui/material";
 
+// ================= SERVICES =================
+import {
+  get_all_users,
+  server_post_json,
+  users_status,
+} from "../services/Serviceconnection.js";
+
 export default function PatientList() {
+
+  // ================= STATES =================
   const [patients, setPatients] = useState([]);
-  const [search, setSearch] = useState("");
   const [selectedPatient, setSelectedPatient] = useState(null);
+  const [confirmUser, setConfirmUser] = useState(null);
+  const [search, setSearch] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
+  // ================= FETCH USERS =================
+  const fetchUsers = async () => {
+    try {
+      setIsLoading(true);
+
+      const response = await server_post_json(get_all_users);
+
+      const users = response?.data?.data || [];
+
+      setPatients(users);
+
+    } catch (error) {
+      console.log("Fetch Error:", error);
+      setPatients([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // ================= INITIAL LOAD =================
   useEffect(() => {
-    const dummyData = [
-      {
-        _id: "1",
-        firstName: "Rahul",
-        lastName: "Sharma",
-        email: "rahul@gmail.com",
-        contactNumber: "9876543210",
-        wallet: 500,
-        usedAmount: 120,
-        totalRecharge: 500,
-        totalBookings: 3,
-        isActive: true,
-        city: "Indore",
-        state: "Madhya Pradesh",
-        country: "India",
-      },
-      {
-        _id: "2",
-        firstName: "Amit",
-        lastName: "Verma",
-        email: "amit@gmail.com",
-        contactNumber: "9123456780",
-        wallet: 120,
-        usedAmount: 80,
-        totalRecharge: 200,
-        totalBookings: 1,
-        isActive: false,
-        city: "Bhopal",
-        state: "Madhya Pradesh",
-        country: "India",
-      },
-    ];
-
-    setPatients(dummyData);
+    fetchUsers();
   }, []);
 
-  // 🔍 Search
-  const filteredPatients = patients.filter((p) =>
-    `${p.firstName} ${p.lastName} ${p.contactNumber}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+  // ================= ONLINE STATUS CHECK =================
+  const isUserOnline = (user) => {
 
+    // 🔥 REAL SOCKET DATA
+    if (user?.isOnline === true) {
+      return true;
+    }
+
+    // 🔁 FALLBACK USING LAST SEEN
+    if (!user?.lastSeen) {
+      return false;
+    }
+
+    const lastSeenTime = new Date(user.lastSeen).getTime();
+    const currentTime = new Date().getTime();
+
+    const difference = currentTime - lastSeenTime;
+
+    // 5 MINUTES
+    if (difference < 5 * 60 * 1000) {
+      return true;
+    }
+
+    return false;
+  };
+
+  // ================= HANDLE VIEW =================
+  const handleViewUser = async (userId) => {
+    try {
+      const response = await server_post_json(get_all_users, {
+        user_id: userId,
+      });
+
+      const userData = response?.data?.data;
+
+      setSelectedPatient(userData);
+
+    } catch (error) {
+      console.log("View Error:", error);
+    }
+  };
+
+  // ================= HANDLE TOGGLE CLICK =================
+  const handleToggleClick = (user) => {
+    setConfirmUser(user);
+  };
+
+  // ================= CONFIRM TOGGLE =================
+  const handleConfirmToggle = async () => {
+    try {
+      const user = confirmUser;
+
+      if (!user) return;
+
+      let newStatus = "";
+
+      if (user.status === "active") {
+        newStatus = "blocked";
+      } else {
+        newStatus = "active";
+      }
+
+      const response = await server_post_json(users_status, {
+        user_id: user._id,
+        status: newStatus,
+      });
+
+      const updatedStatus = response?.data?.data?.status;
+
+      // 🔥 UPDATE UI WITHOUT RELOAD
+      const updatedPatients = patients.map((item) => {
+        if (item._id === user._id) {
+          return {
+            ...item,
+            status: updatedStatus,
+          };
+        }
+        return item;
+      });
+
+      setPatients(updatedPatients);
+
+      setConfirmUser(null);
+
+    } catch (error) {
+      console.log("Toggle Error:", error);
+    }
+  };
+
+  // ================= SEARCH FILTER =================
+  const filteredPatients = patients.filter((p) => {
+    const searchText = `${p.name} ${p.phoneNumber}`.toLowerCase();
+    return searchText.includes(search.toLowerCase());
+  });
+
+  // ================= UI =================
   return (
     <div style={{ padding: "20px" }}>
-      <h2>Patients</h2>
 
-      {/* Search */}
+      {/* ================= TITLE ================= */}
+      <h2 style={{ marginBottom: "20px" }}>Patients Dashboard</h2>
+
+      {/* ================= SEARCH ================= */}
       <input
-        placeholder="Search..."
+        type="text"
+        placeholder="Search by name or phone..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         style={{
-          marginBottom: "15px",
-          padding: "8px",
-          borderRadius: "6px",
+          padding: "10px",
+          width: "100%",
+          maxWidth: "300px",
+          marginBottom: "20px",
+          borderRadius: "8px",
+          border: "1px solid #ccc",
         }}
       />
 
-      {/* Table */}
-      <div className="table-container">
-        <table>
+      {/* ================= TABLE ================= */}
+      <div style={{ overflowX: "auto" }}>
+        <table
+          style={{
+            width: "100%",
+            minWidth: "800px",
+            borderCollapse: "collapse",
+          }}
+        >
           <thead>
-            <tr>
-              <th>#</th>
-              <th>Name</th>
-              <th>Phone</th>
-              <th>Location</th>
-              <th>Wallet</th>
-              <th>Used</th>
-              <th>Remaining</th>
-              <th>Bookings</th>
-              <th>Status</th>
-              <th>View</th>
+            <tr >
+              <th style={thStyle}>#</th>
+              <th style={thStyle}>Name</th>
+              <th style={thStyle}>Phone</th>
+              <th style={thStyle}>User Status</th>
+              <th style={thStyle}>Admin Control</th>
+              <th style={thStyle}>Action</th>
             </tr>
           </thead>
 
           <tbody>
-            {filteredPatients.map((p, i) => {
-              const remaining = p.wallet - p.usedAmount;
+            {filteredPatients.map((user, index) => {
+
+              const online = isUserOnline(user);
 
               return (
-                <tr key={p._id}>
-                  <td>{i + 1}</td>
-                  <td>{p.firstName} {p.lastName}</td>
-                  <td>{p.contactNumber}</td>
+                <tr key={user._id} style={{ borderBottom: "1px solid #eee" }}>
 
-                  <td>{p.city}, {p.state}</td>
+                  {/* INDEX */}
+                  <td style={tdStyle}>{index + 1}</td>
 
-                  <td>₹{p.wallet}</td>
-                  <td>₹{p.usedAmount}</td>
-                  <td>₹{remaining}</td>
+                  {/* NAME */}
+                  <td style={tdStyle}>{user.name}</td>
 
-                  <td>{p.totalBookings}</td>
+                  {/* PHONE */}
+                  <td style={tdStyle}>{user.phoneNumber}</td>
 
-                  <td>
+                  {/* USER ONLINE STATUS */}
+                  <td style={tdStyle}>
                     <span
                       style={{
-                        background: p.isActive ? "#22c55e" : "#ef4444",
+                        backgroundColor: online ? "green" : "red",
                         color: "#fff",
-                        padding: "4px 10px",
+                        padding: "5px 10px",
                         borderRadius: "10px",
+                        fontSize: "12px",
                       }}
                     >
-                      {p.isActive ? "Active" : "Inactive"}
+                      {online ? "Online" : "Offline"}
                     </span>
                   </td>
 
-                  <td>
-                    <button onClick={() => setSelectedPatient(p)}>👁</button>
+                  <td style={tdStyle}>
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+    }}
+  >
+    {/* 🔘 SWITCH */}
+    <Switch
+      checked={user.status === "active"}
+      onChange={() => handleToggleClick(user)}
+      color="success"
+    />
+
+    {/* 🟢 / 🔴 STATUS TEXT */}
+    <span
+      style={{
+        fontSize: "12px",
+        fontWeight: "600",
+        color: user.status === "active" ? "green" : "red",
+        textTransform: "lowercase",
+      }}
+    >
+      {user.status === "active" ? "active" : "blocked"}
+    </span>
+  </div>
+</td>
+
+                  {/* ACTION BUTTON */}
+                  <td style={tdStyle}>
+                    <button
+                      onClick={() => handleViewUser(user._id)}
+                      style={viewBtn}
+                    >
+                      👁 View
+                    </button>
                   </td>
+
                 </tr>
               );
             })}
@@ -133,48 +267,111 @@ export default function PatientList() {
         </table>
       </div>
 
-      {/* 🔥 MUI Dialog */}
+      {/* ================= USER DETAIL MODAL ================= */}
       <Dialog
         open={!!selectedPatient}
         onClose={() => setSelectedPatient(null)}
         fullWidth
-        maxWidth="xs"
+        maxWidth="sm"
       >
-        <DialogTitle>Patient Details</DialogTitle>
+        <DialogTitle>User Full Details</DialogTitle>
 
-        <DialogContent dividers>
+        <DialogContent>
+
           {selectedPatient && (
+
             <div style={{ lineHeight: "2" }}>
-              <p><b>Name:</b> {selectedPatient.firstName} {selectedPatient.lastName}</p>
+
+              <h3>Basic Info</h3>
+              <p><b>Name:</b> {selectedPatient.name}</p>
               <p><b>Email:</b> {selectedPatient.email}</p>
-              <p><b>Phone:</b> {selectedPatient.contactNumber}</p>
+              <p><b>Phone:</b> {selectedPatient.phoneNumber}</p>
 
               <hr />
 
-              <p><b>Location:</b> {selectedPatient.city}, {selectedPatient.state}</p>
+              <h3>Status Info</h3>
+              <p><b>Status:</b> {selectedPatient.status}</p>
+              <p><b>Online:</b> {isUserOnline(selectedPatient) ? "Online" : "Offline"}</p>
+              <p><b>Verified:</b> {selectedPatient.isVerified ? "Yes" : "No"}</p>
 
               <hr />
 
+              <h3>Wallet Info</h3>
+              <p><b>Wallet Balance:</b> ₹{selectedPatient.walletBalance}</p>
+              <p><b>Total Used:</b> ₹{selectedPatient.totalUsed}</p>
               <p><b>Total Recharge:</b> ₹{selectedPatient.totalRecharge}</p>
-              <p><b>Used:</b> ₹{selectedPatient.usedAmount}</p>
-              <p><b>Remaining:</b> ₹{selectedPatient.wallet}</p>
 
               <hr />
 
+              <h3>Booking Info</h3>
               <p><b>Total Bookings:</b> {selectedPatient.totalBookings}</p>
+
+              <hr />
+
             </div>
           )}
+
         </DialogContent>
 
         <DialogActions>
-          <Button
-            onClick={() => setSelectedPatient(null)}
-            variant="contained"
-          >
+          <Button onClick={() => setSelectedPatient(null)}>
             Close
           </Button>
         </DialogActions>
       </Dialog>
+
+      {/* ================= CONFIRM MODAL ================= */}
+      <Dialog
+        open={!!confirmUser}
+        onClose={() => setConfirmUser(null)}
+      >
+        <DialogTitle>Confirm Action</DialogTitle>
+
+        <DialogContent>
+          {confirmUser && (
+            <p>
+              Are you sure you want to{" "}
+              <b>
+                {confirmUser.status === "active" ? "block" : "unblock"}
+              </b>{" "}
+              this user?
+            </p>
+          )}
+        </DialogContent>
+
+        <DialogActions>
+          <Button onClick={() => setConfirmUser(null)}>
+            Cancel
+          </Button>
+          <Button
+            onClick={handleConfirmToggle}
+            variant="contained"
+            color="error"
+          >
+            Yes
+          </Button>
+        </DialogActions>
+      </Dialog>
+
     </div>
   );
 }
+
+// ================= STYLES =================
+const thStyle = {
+  padding: "12px",
+  textAlign: "left",
+};
+
+const tdStyle = {
+  padding: "10px",
+};
+
+const viewBtn = {
+  padding: "6px 12px",
+  backgroundColor: "#2563eb",
+  color: "#fff",
+  border: "none",
+  borderRadius: "6px",
+  cursor: "pointer",
+};

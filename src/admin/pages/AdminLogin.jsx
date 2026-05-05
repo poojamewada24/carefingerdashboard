@@ -7,11 +7,11 @@ import {  server_post_json, login_admin } from "../services/Serviceconnection";
 import "../layout/Css/adminLogin.css"
 
 export default function AdminLogin() {
-  const AUTO_LOGIN = true;
+  const AUTO_LOGIN = false;
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("carefinger@gmail.com");
+  const [password, setPassword] = useState("care@1234");
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -37,32 +37,6 @@ export default function AdminLogin() {
   };
   
 
-  useEffect(() => {
-    if (AUTO_LOGIN) {
-      const demoEmail = "admin@test.com";
-      const demoPassword = "123456";
-  
-      setEmail(demoEmail);
-      setPassword(demoPassword);
-  
-      // Direct login simulate
-      storeData("care_admin_token", "dummy_token");
-      storeData("care_admin_id", "1");
-      storeData("care_admin_email", demoEmail);
-      storeData("care_admin_username", "Admin");
-      storeData("care_admin_role", "admin");
-  
-      navigate("/admin/patient");
-      return;
-    }
-  
-    // Normal remember me logic
-    const savedEmail = Cookies.get("adminEmail");
-    const savedRemember = Cookies.get("adminRememberMe") === "true";
-  
-    if (savedEmail) setEmail(savedEmail);
-    if (savedRemember) setRememberMe(true);
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
