@@ -26,18 +26,60 @@ export default function PatientList() {
   const [confirmUser, setConfirmUser] = useState(null);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+// ================= GEO FUNCTION =================
+const getLocationName = async (lat, lon) => {
+  try {
+    const res = await axios.get(
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+    );
 
+    const address = res.data.address;
+
+    return {
+      city: address.city || address.town || address.village || "",
+      state: address.state || "",
+      country: address.country || "",
+    };
+  } catch (err) {
+    return {
+      city: "Unknown",
+      state: "",
+      country: "",
+    };
+  }
+};
   // ================= FETCH USERS =================
   const fetchUsers = async () => {
     try {
       setIsLoading(true);
-
+  
       const response = await server_post_json(get_all_users);
-
       const users = response?.data?.data || [];
-
-      setPatients(users);
-
+  
+      // 🔥 LOCATION ADD
+      const updatedUsers = await Promise.all(
+        users.map(async (user) => {
+          const coords = user?.location?.coordinates;
+  
+          if (coords && coords.length === 2) {
+            const [lon, lat] = coords;
+  
+            const loc = await getLocationName(lat, lon);
+  
+            return {
+              ...user,
+              city: loc.city,
+              state: loc.state,
+              country: loc.country,
+            };
+          }
+  
+          return user;
+        })
+      );
+  
+      setPatients(updatedUsers);
+  
     } catch (error) {
       console.log("Fetch Error:", error);
       setPatients([]);
@@ -183,6 +225,7 @@ export default function PatientList() {
               <th style={thStyle}>#</th>
               <th style={thStyle}>Name</th>
               <th style={thStyle}>Phone</th>
+              <th style={thStyle}>Location</th>
               <th style={thStyle}>User Status</th>
               <th style={thStyle}>Admin Control</th>
               <th style={thStyle}>Action</th>
@@ -205,7 +248,12 @@ export default function PatientList() {
 
                   {/* PHONE */}
                   <td style={tdStyle}>{user.phoneNumber}</td>
-
+{/* LOCATION */}
+<td style={tdStyle}>
+  {user.city || user.state
+    ? `${user.city}, ${user.state}`
+    : "Loading..."}
+</td>
                   {/* USER ONLINE STATUS */}
                   <td style={tdStyle}>
                     <span
