@@ -4,8 +4,7 @@ import AdminLogin from "../pages/AdminLogin";
 import CityList from "../pages/CityList";
 
 import PatientList from "../pages/PatientList";
-import ProvidersList from "../pages/ProvidersList";
-import ProviderVerification from "../pages/ProviderVerification";
+import ProviderOnboarding from "../pages/ProviderOnboarding";
 
 import WithdrawRequests from "../pages/WithdrawRequests";
 import ComplaintsList from "../pages/ComplaintsList";
@@ -20,8 +19,7 @@ import LiveServices from "../pages/LiveServices.jsx";
 import CompletedBookings from "../pages/CompletedBookings.jsx";
 import ProviderPayouts from "../pages/ProviderPayouts.jsx";
 import AdminDashboard from "../pages/AdminDashboard.jsx";
-import ProviderTraining from "../pages/ProviderTraining.jsx";
-import ProviderQuiz from "../pages/ProviderQuiz.jsx";
+import ApprovedProviders from "../pages/ApprovedProviders.jsx";
 export default function AdminRoutes() {
   return (
     <Routes>
@@ -31,16 +29,13 @@ export default function AdminRoutes() {
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="cities" element={<CityList />} />
         <Route path="patient" element={<PatientList />} />
-        <Route path="providers" element={<ProvidersList />} />
-        <Route path="provider-verification" element={<ProviderVerification />} />
+        <Route path="provider-onboarding" element={<ProviderOnboarding />} />
         <Route path="bookings" element={<AllBookings />} />
         <Route path="live-bookings" element={<LiveServices />} />
         <Route path="completed-bookings" element={<CompletedBookings />} />
         <Route path="transactions" element={<Transactions />} />
         <Route path="provider-payouts" element={<ProviderPayouts />} />
-        <Route path="provider-training" element={<ProviderTraining />} />
-        <Route path="provider-quiz" element={<ProviderQuiz />} />
-
+        <Route path="approved-providers" element={<ApprovedProviders />} />
         <Route path="withdraw-requests" element={<WithdrawRequests />} />
         <Route path="complaints" element={<ComplaintsList />} />
         <Route path="complaint/:rideNumber" element={<ComplaintDetail />} />

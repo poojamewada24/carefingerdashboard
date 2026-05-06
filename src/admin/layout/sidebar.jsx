@@ -31,27 +31,16 @@ export default function Sidebar({ isOpen }) {
       section: 'Care Providers',
       items: [
         {
-          path: '/admin/providers',
-          label: 'Providers',
+          path: '/admin/approved-providers',
+          label: 'Approved Providers',
           icon: '🧑‍⚕️'
         },
-        {
-          path: '/admin/provider-verification',
-          label: 'Verification',
-          icon: '✅'
-        },
 
-        // 🔥 NEW (IMPORTANT AS PER DOC)
         {
-          path: '/admin/provider-training',
-          label: 'Training',
+          path: '/admin/provider-onboarding',
+          label: 'Provider Onboarding',
           icon: '🎓'
         },
-        {
-          path: '/admin/provider-quiz',
-          label: 'Quiz',
-          icon: '📝'
-        }
       ]
     },
     {

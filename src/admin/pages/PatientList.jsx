@@ -19,53 +19,52 @@ import {
 } from "../services/Serviceconnection.js";
 
 export default function PatientList() {
-
   // ================= STATES =================
   const [patients, setPatients] = useState([]);
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [confirmUser, setConfirmUser] = useState(null);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-// ================= GEO FUNCTION =================
-const getLocationName = async (lat, lon) => {
-  try {
-    const res = await axios.get(
-      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
-    );
+  // ================= GEO FUNCTION =================
+  const getLocationName = async (lat, lon) => {
+    try {
+      const res = await axios.get(
+        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`,
+      );
 
-    const address = res.data.address;
+      const address = res.data.address;
 
-    return {
-      city: address.city || address.town || address.village || "",
-      state: address.state || "",
-      country: address.country || "",
-    };
-  } catch (err) {
-    return {
-      city: "Unknown",
-      state: "",
-      country: "",
-    };
-  }
-};
+      return {
+        city: address.city || address.town || address.village || "",
+        state: address.state || "",
+        country: address.country || "",
+      };
+    } catch (err) {
+      return {
+        city: "Unknown",
+        state: "",
+        country: "",
+      };
+    }
+  };
   // ================= FETCH USERS =================
   const fetchUsers = async () => {
     try {
       setIsLoading(true);
-  
+
       const response = await server_post_json(get_all_users);
       const users = response?.data?.data || [];
-  
+
       // 🔥 LOCATION ADD
       const updatedUsers = await Promise.all(
         users.map(async (user) => {
           const coords = user?.location?.coordinates;
-  
+
           if (coords && coords.length === 2) {
             const [lon, lat] = coords;
-  
+
             const loc = await getLocationName(lat, lon);
-  
+
             return {
               ...user,
               city: loc.city,
@@ -73,13 +72,12 @@ const getLocationName = async (lat, lon) => {
               country: loc.country,
             };
           }
-  
+
           return user;
-        })
+        }),
       );
-  
+
       setPatients(updatedUsers);
-  
     } catch (error) {
       console.log("Fetch Error:", error);
       setPatients([]);
@@ -95,7 +93,6 @@ const getLocationName = async (lat, lon) => {
 
   // ================= ONLINE STATUS CHECK =================
   const isUserOnline = (user) => {
-
     // 🔥 REAL SOCKET DATA
     if (user?.isOnline === true) {
       return true;
@@ -129,7 +126,6 @@ const getLocationName = async (lat, lon) => {
       const userData = response?.data?.data;
 
       setSelectedPatient(userData);
-
     } catch (error) {
       console.log("View Error:", error);
     }
@@ -176,7 +172,6 @@ const getLocationName = async (lat, lon) => {
       setPatients(updatedPatients);
 
       setConfirmUser(null);
-
     } catch (error) {
       console.log("Toggle Error:", error);
     }
@@ -191,7 +186,6 @@ const getLocationName = async (lat, lon) => {
   // ================= UI =================
   return (
     <div style={{ padding: "20px" }}>
-
       {/* ================= TITLE ================= */}
       <h2 style={{ marginBottom: "20px" }}>Patients Dashboard</h2>
 
@@ -221,7 +215,7 @@ const getLocationName = async (lat, lon) => {
           }}
         >
           <thead>
-            <tr >
+            <tr>
               <th style={thStyle}>#</th>
               <th style={thStyle}>Name</th>
               <th style={thStyle}>Phone</th>
@@ -234,12 +228,10 @@ const getLocationName = async (lat, lon) => {
 
           <tbody>
             {filteredPatients.map((user, index) => {
-
               const online = isUserOnline(user);
 
               return (
                 <tr key={user._id} style={{ borderBottom: "1px solid #eee" }}>
-
                   {/* INDEX */}
                   <td style={tdStyle}>{index + 1}</td>
 
@@ -248,12 +240,12 @@ const getLocationName = async (lat, lon) => {
 
                   {/* PHONE */}
                   <td style={tdStyle}>{user.phoneNumber}</td>
-{/* LOCATION */}
-<td style={tdStyle}>
-  {user.city || user.state
-    ? `${user.city}, ${user.state}`
-    : "Loading..."}
-</td>
+                  {/* LOCATION */}
+                  <td style={tdStyle}>
+                    {user.city || user.state
+                      ? `${user.city}, ${user.state}`
+                      : "Loading..."}
+                  </td>
                   {/* USER ONLINE STATUS */}
                   <td style={tdStyle}>
                     <span
@@ -270,33 +262,33 @@ const getLocationName = async (lat, lon) => {
                   </td>
 
                   <td style={tdStyle}>
-  <div
-    style={{
-      display: "flex",
-      alignItems: "center",
-      gap: "8px",
-    }}
-  >
-    {/* 🔘 SWITCH */}
-    <Switch
-      checked={user.status === "active"}
-      onChange={() => handleToggleClick(user)}
-      color="success"
-    />
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                      }}
+                    >
+                      {/* 🔘 SWITCH */}
+                      <Switch
+                        checked={user.status === "active"}
+                        onChange={() => handleToggleClick(user)}
+                        color="success"
+                      />
 
-    {/* 🟢 / 🔴 STATUS TEXT */}
-    <span
-      style={{
-        fontSize: "12px",
-        fontWeight: "600",
-        color: user.status === "active" ? "green" : "red",
-        textTransform: "lowercase",
-      }}
-    >
-      {user.status === "active" ? "active" : "blocked"}
-    </span>
-  </div>
-</td>
+                      {/* 🟢 / 🔴 STATUS TEXT */}
+                      <span
+                        style={{
+                          fontSize: "12px",
+                          fontWeight: "600",
+                          color: user.status === "active" ? "green" : "red",
+                          textTransform: "lowercase",
+                        }}
+                      >
+                        {user.status === "active" ? "active" : "blocked"}
+                      </span>
+                    </div>
+                  </td>
 
                   {/* ACTION BUTTON */}
                   <td style={tdStyle}>
@@ -307,7 +299,6 @@ const getLocationName = async (lat, lon) => {
                       👁 View
                     </button>
                   </td>
-
                 </tr>
               );
             })}
@@ -325,72 +316,79 @@ const getLocationName = async (lat, lon) => {
         <DialogTitle>User Full Details</DialogTitle>
 
         <DialogContent>
-
           {selectedPatient && (
-
             <div style={{ lineHeight: "2" }}>
-
               <h3>Basic Info</h3>
-              <p><b>Name:</b> {selectedPatient.name}</p>
-              <p><b>Email:</b> {selectedPatient.email}</p>
-              <p><b>Phone:</b> {selectedPatient.phoneNumber}</p>
+              <p>
+                <b>Name:</b> {selectedPatient.name}
+              </p>
+              <p>
+                <b>Email:</b> {selectedPatient.email}
+              </p>
+              <p>
+                <b>Phone:</b> {selectedPatient.phoneNumber}
+              </p>
 
               <hr />
 
               <h3>Status Info</h3>
-              <p><b>Status:</b> {selectedPatient.status}</p>
-              <p><b>Online:</b> {isUserOnline(selectedPatient) ? "Online" : "Offline"}</p>
-              <p><b>Verified:</b> {selectedPatient.isVerified ? "Yes" : "No"}</p>
+              <p>
+                <b>Status:</b> {selectedPatient.status}
+              </p>
+              <p>
+                <b>Online:</b>{" "}
+                {isUserOnline(selectedPatient) ? "Online" : "Offline"}
+              </p>
+              <p>
+                <b>Verified:</b> {selectedPatient.isVerified ? "Yes" : "No"}
+              </p>
 
               <hr />
 
               <h3>Wallet Info</h3>
-              <p><b>Wallet Balance:</b> ₹{selectedPatient.walletBalance}</p>
-              <p><b>Total Used:</b> ₹{selectedPatient.totalUsed}</p>
-              <p><b>Total Recharge:</b> ₹{selectedPatient.totalRecharge}</p>
+              <p>
+                <b>Wallet Balance:</b> ₹{selectedPatient.walletBalance}
+              </p>
+              <p>
+                <b>Total Used:</b> ₹{selectedPatient.totalUsed}
+              </p>
+              <p>
+                <b>Total Recharge:</b> ₹{selectedPatient.totalRecharge}
+              </p>
 
               <hr />
 
               <h3>Booking Info</h3>
-              <p><b>Total Bookings:</b> {selectedPatient.totalBookings}</p>
+              <p>
+                <b>Total Bookings:</b> {selectedPatient.totalBookings}
+              </p>
 
               <hr />
-
             </div>
           )}
-
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={() => setSelectedPatient(null)}>
-            Close
-          </Button>
+          <Button onClick={() => setSelectedPatient(null)}>Close</Button>
         </DialogActions>
       </Dialog>
 
       {/* ================= CONFIRM MODAL ================= */}
-      <Dialog
-        open={!!confirmUser}
-        onClose={() => setConfirmUser(null)}
-      >
+      <Dialog open={!!confirmUser} onClose={() => setConfirmUser(null)}>
         <DialogTitle>Confirm Action</DialogTitle>
 
         <DialogContent>
           {confirmUser && (
             <p>
               Are you sure you want to{" "}
-              <b>
-                {confirmUser.status === "active" ? "block" : "unblock"}
-              </b>{" "}
+              <b>{confirmUser.status === "active" ? "block" : "unblock"}</b>{" "}
               this user?
             </p>
           )}
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={() => setConfirmUser(null)}>
-            Cancel
-          </Button>
+          <Button onClick={() => setConfirmUser(null)}>Cancel</Button>
           <Button
             onClick={handleConfirmToggle}
             variant="contained"
@@ -400,7 +398,6 @@ const getLocationName = async (lat, lon) => {
           </Button>
         </DialogActions>
       </Dialog>
-
     </div>
   );
 }

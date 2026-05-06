@@ -5,12 +5,25 @@ import { retrieveData, removeData } from "./LocalConnection";
 let APL_LINK = "http://localhost:5050/";
 APL_LINK = "https://carefingernodejs.onrender.com/";
 
+
+/* ================= ADMIN Link ================= */
 let local_server_link_react = APL_LINK + "api/admin_link/";
+
+/* ================= Provider Link ================= */
+let local_server_link_react_provider= APL_LINK + "api/provider/";
 
 /* ================= ADMIN APIS ================= */
 const login_admin = local_server_link_react + "admin_login";
 const get_all_users = local_server_link_react + "users";
 const users_status = local_server_link_react + "user-status";
+
+/* ================= Provider APIS ================= */
+const get_providers = local_server_link_react_provider + "get_providers";
+const provider_status = local_server_link_react_provider + "provider-status";
+const verify_provider = local_server_link_react_provider + "verify";
+const approved_providers = local_server_link_react_provider + "approved-providers";
+const training = local_server_link_react_provider + "training";
+const quiz = local_server_link_react_provider + "quiz";
 
 
 
@@ -121,6 +134,12 @@ export {
   login_admin,
   get_all_users,
   users_status,
+  get_providers,
+  provider_status,
+  verify_provider,
+  approved_providers,
+  training,
+  quiz,
   get_all_cities,
   delete_city_endpoint,
   create_city_endpoint,
