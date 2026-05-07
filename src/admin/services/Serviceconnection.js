@@ -19,6 +19,9 @@ const users_status = local_server_link_react + "user-status";
 const all_bookings = local_server_link_react + "all-bookings";
 const live_bookings = local_server_link_react + "live-bookings";
 const completed_bookings = local_server_link_react + "completed-bookings";
+const provider_payouts = local_server_link_react + "provider-payouts";
+const pay_provider = local_server_link_react + "pay-provider";
+const transactions = local_server_link_react + "transactions";
 
 /* ================= Provider APIS ================= */
 const get_providers = local_server_link_react_provider + "get_providers";
@@ -146,6 +149,9 @@ export {
   all_bookings,
   live_bookings,
   completed_bookings,
+  provider_payouts,
+  pay_provider,
+  transactions,
   get_all_cities,
   delete_city_endpoint,
   create_city_endpoint,

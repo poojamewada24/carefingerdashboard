@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-// MUI Dialog
+// ================= MUI =================
 import {
   Dialog,
   DialogTitle,
@@ -10,162 +10,720 @@ import {
   TextField,
 } from "@mui/material";
 
+// ================= API =================
+import {
+  provider_payouts,
+  pay_provider,
+  server_post_json,
+} from "../services/Serviceconnection.js";
+
 export default function ProviderPayouts() {
+
+  // ================= STATES =================
   const [payouts, setPayouts] = useState([]);
   const [selected, setSelected] = useState(null);
+
   const [amount, setAmount] = useState("");
 
+  const [loading, setLoading] = useState(false);
+
+  const [payLoading, setPayLoading] =
+    useState(false);
+
+  // ================= FORMAT MONEY =================
+  const formatMoney = (amount) => {
+    return Number(amount || 0).toFixed(2);
+  };
+
+  // =====================================================
+  // FETCH PAYOUTS
+  // =====================================================
+
+  const fetchPayouts = async () => {
+
+    try {
+
+      setLoading(true);
+
+      const response = await server_post_json(
+        provider_payouts,
+        {}
+      );
+
+      console.log(
+        "PROVIDER PAYOUTS:",
+        response
+      );
+
+      // 🔥 AXIOS RESPONSE FIX
+      const apiData = response?.data;
+
+      if (apiData?.success) {
+
+        setPayouts(
+          apiData?.data || []
+        );
+      }
+
+    } catch (error) {
+
+      console.error(
+        "PAYOUT FETCH ERROR:",
+        error
+      );
+
+    } finally {
+
+      setLoading(false);
+    }
+  };
+
+  // =====================================================
+  // INITIAL LOAD
+  // =====================================================
+
   useEffect(() => {
-    setPayouts([
-      {
-        id: "P001",
-        name: "Rohit Verma",
-        totalEarned: 3200,
-        paid: 2000,
-        pending: 1200,
-      },
-      {
-        id: "P002",
-        name: "Amit Sharma",
-        totalEarned: 1500,
-        paid: 1500,
-        pending: 0,
-      },
-    ]);
+
+    fetchPayouts();
+
   }, []);
 
-  // 🔥 Summary
-  const totalEarned = payouts.reduce((s, p) => s + p.totalEarned, 0);
-  const totalPaid = payouts.reduce((s, p) => s + p.paid, 0);
-  const totalPending = payouts.reduce((s, p) => s + p.pending, 0);
+  // =====================================================
+  // SUMMARY
+  // =====================================================
 
-  // 🔥 Handle payout
-  const handlePay = () => {
-    setPayouts((prev) =>
-      prev.map((p) => {
-        if (p.id !== selected.id) return p;
+  const totalEarned = payouts.reduce(
+    (s, p) =>
+      s + (p.totalEarned || 0),
+    0
+  );
 
-        const payAmount = Number(amount);
+  const totalPaid = payouts.reduce(
+    (s, p) =>
+      s + (p.totalPaid || 0),
+    0
+  );
 
-        if (payAmount > p.pending) return p;
+  const totalPending = payouts.reduce(
+    (s, p) =>
+      s + (p.pendingAmount || 0),
+    0
+  );
 
-        const newPaid = p.paid + payAmount;
-        const newPending = p.pending - payAmount;
+  // =====================================================
+  // HANDLE PAY
+  // =====================================================
 
-        return {
-          ...p,
-          paid: newPaid,
-          pending: newPending,
-        };
-      })
-    );
+  const handlePay = async () => {
 
-    setSelected(null);
-    setAmount("");
+    try {
+
+      if (!amount) {
+        return alert(
+          "Enter amount"
+        );
+      }
+
+      if (
+        Number(amount) <= 0
+      ) {
+        return alert(
+          "Invalid amount"
+        );
+      }
+
+      if (
+        Number(amount) >
+        selected.pendingAmount
+      ) {
+        return alert(
+          "Amount exceeds pending amount"
+        );
+      }
+
+      setPayLoading(true);
+
+      const response =
+        await server_post_json(
+          pay_provider,
+          {
+            providerId:
+              selected.providerId,
+
+            amount:
+              Number(amount),
+
+            note:
+              "Admin payout",
+          }
+        );
+
+      console.log(
+        "PAY RESPONSE:",
+        response
+      );
+
+      // 🔥 FIX
+      const apiData =
+        response?.data;
+
+      if (apiData?.success) {
+
+        alert(
+          "Payment successful"
+        );
+
+        // REFRESH
+        fetchPayouts();
+
+        // RESET
+        setSelected(null);
+
+        setAmount("");
+      }
+
+    } catch (error) {
+
+      console.error(
+        "PAY ERROR:",
+        error
+      );
+
+      alert("Payment failed");
+
+    } finally {
+
+      setPayLoading(false);
+    }
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Provider Payouts</h2>
 
-      {/* 🔥 Summary */}
-      <div style={{ marginBottom: "15px" }}>
-        <p><b>Total Earned:</b> ₹{totalEarned}</p>
-        <p><b>Total Paid:</b> ₹{totalPaid}</p>
-        <p><b>Total Pending:</b> ₹{totalPending}</p>
+    <div style={{ padding: "20px" }}>
+
+      {/* ================= HEADER ================= */}
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent:
+            "space-between",
+          alignItems: "center",
+          marginBottom: "25px",
+        }}
+      >
+
+        <h2
+          style={{
+            margin: 0,
+          }}
+        >
+          Provider Payouts
+        </h2>
+
+        <Button
+          variant="contained"
+          onClick={fetchPayouts}
+        >
+          Refresh
+        </Button>
+
       </div>
 
-      {/* Table */}
-      <div className="table-container">
-        <table>
+      {/* =====================================================
+          SUMMARY CARDS
+      ===================================================== */}
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns:
+            "repeat(auto-fit,minmax(220px,1fr))",
+
+          gap: "18px",
+
+          marginBottom: "25px",
+        }}
+      >
+
+        {/* EARNED */}
+
+        <div style={cardStyle}>
+
+          <p style={labelStyle}>
+            Total Earned
+          </p>
+
+          <h2
+            style={{
+              ...amountStyle,
+              color: "#16a34a",
+            }}
+          >
+            ₹
+            {formatMoney(
+              totalEarned
+            )}
+          </h2>
+
+        </div>
+
+        {/* PAID */}
+
+        <div style={cardStyle}>
+
+          <p style={labelStyle}>
+            Total Paid
+          </p>
+
+          <h2
+            style={{
+              ...amountStyle,
+              color: "#2563eb",
+            }}
+          >
+            ₹
+            {formatMoney(
+              totalPaid
+            )}
+          </h2>
+
+        </div>
+
+        {/* PENDING */}
+
+        <div style={cardStyle}>
+
+          <p style={labelStyle}>
+            Total Pending
+          </p>
+
+          <h2
+            style={{
+              ...amountStyle,
+              color: "#f97316",
+            }}
+          >
+            ₹
+            {formatMoney(
+              totalPending
+            )}
+          </h2>
+
+        </div>
+
+      </div>
+
+      {/* =====================================================
+          TABLE
+      ===================================================== */}
+
+      <div
+        style={{
+          background: "#fff",
+          borderRadius: "12px",
+          overflowX: "auto",
+          boxShadow:
+            "0 2px 10px rgba(0,0,0,0.08)",
+        }}
+      >
+
+        <table
+          style={{
+            width: "100%",
+            borderCollapse:
+              "collapse",
+          }}
+        >
+
           <thead>
-            <tr>
-              <th>#</th>
-              <th>Provider</th>
-              <th>Total Earned</th>
-              <th>Paid</th>
-              <th>Pending</th>
-              <th>Status</th>
-              <th>Action</th>
+
+            <tr
+            >
+
+              <th style={thStyle}>
+                #
+              </th>
+
+              <th style={thStyle}>
+                Provider
+              </th>
+
+              <th style={thStyle}>
+                Phone
+              </th>
+
+              <th style={thStyle}>
+                Total Earned
+              </th>
+
+              <th style={thStyle}>
+                Paid
+              </th>
+
+              <th style={thStyle}>
+                Pending
+              </th>
+
+              <th style={thStyle}>
+                Status
+              </th>
+
+              <th style={thStyle}>
+                Action
+              </th>
+
             </tr>
+
           </thead>
 
           <tbody>
-            {payouts.map((p, i) => (
-              <tr key={p.id}>
-                <td>{i + 1}</td>
-                <td>{p.name}</td>
 
-                <td>₹{p.totalEarned}</td>
+            {loading ? (
 
-                <td style={{ color: "green" }}>₹{p.paid}</td>
-
-                <td style={{ color: "orange" }}>₹{p.pending}</td>
-
-                <td>
-                  <span
-                    style={{
-                      background:
-                        p.pending === 0 ? "#22c55e" : "#f59e0b",
-                      color: "#fff",
-                      padding: "4px 10px",
-                      borderRadius: "10px",
-                    }}
-                  >
-                    {p.pending === 0 ? "Paid" : "Pending"}
-                  </span>
-                </td>
-
-                <td>
-                  {p.pending > 0 && (
-                    <button
-                      onClick={() => setSelected(p)}
-                      style={{
-                        background: "#3b82f6",
-                        color: "#fff",
-                        padding: "6px 10px",
-                        borderRadius: "5px",
-                      }}
-                    >
-                      Pay
-                    </button>
-                  )}
+              <tr>
+                <td
+                  colSpan="8"
+                  style={
+                    emptyStyle
+                  }
+                >
+                  Loading...
                 </td>
               </tr>
-            ))}
+
+            ) : payouts.length ===
+              0 ? (
+
+              <tr>
+                <td
+                  colSpan="8"
+                  style={
+                    emptyStyle
+                  }
+                >
+                  No payouts found
+                </td>
+              </tr>
+
+            ) : (
+
+              payouts.map(
+                (p, i) => (
+
+                  <tr
+                    key={
+                      p.providerId
+                    }
+                  >
+
+                    <td style={tdStyle}>
+                      {i + 1}
+                    </td>
+
+                    <td style={tdStyle}>
+
+                      <div
+                        style={{
+                          display:
+                            "flex",
+
+                          alignItems:
+                            "center",
+
+                          gap: "10px",
+                        }}
+                      >
+
+                        <img
+                          src={`http://localhost:5050/${p.profileImage}`}
+                          alt="provider"
+                          style={{
+                            width:
+                              "40px",
+
+                            height:
+                              "40px",
+
+                            borderRadius:
+                              "50%",
+
+                            objectFit:
+                              "cover",
+                          }}
+                        />
+
+                        <span>
+                          {
+                            p.providerName
+                          }
+                        </span>
+
+                      </div>
+
+                    </td>
+
+                    <td style={tdStyle}>
+                      {
+                        p.providerPhone
+                      }
+                    </td>
+
+                    <td style={tdStyle}>
+                      ₹
+                      {formatMoney(
+                        p.totalEarned
+                      )}
+                    </td>
+
+                    <td
+                      style={{
+                        ...tdStyle,
+                        color:
+                          "#16a34a",
+                        fontWeight:
+                          "600",
+                      }}
+                    >
+                      ₹
+                      {formatMoney(
+                        p.totalPaid
+                      )}
+                    </td>
+
+                    <td
+                      style={{
+                        ...tdStyle,
+                        color:
+                          "#f97316",
+                        fontWeight:
+                          "600",
+                      }}
+                    >
+                      ₹
+                      {formatMoney(
+                        p.pendingAmount
+                      )}
+                    </td>
+
+                    <td style={tdStyle}>
+
+                      <span
+                        style={{
+                          background:
+                            p.pendingAmount >
+                            0
+                              ? "#f59e0b"
+                              : "#22c55e",
+
+                          color:
+                            "#fff",
+
+                          padding:
+                            "4px 10px",
+
+                          borderRadius:
+                            "20px",
+
+                          fontSize:
+                            "12px",
+                        }}
+                      >
+                        {p.pendingAmount >
+                        0
+                          ? "Pending"
+                          : "Paid"}
+                      </span>
+
+                    </td>
+
+                    <td style={tdStyle}>
+
+                      {p.pendingAmount >
+                        0 && (
+
+                        <button
+                          onClick={() => {
+
+                            setSelected(
+                              p
+                            );
+
+                            setAmount(
+                              p.pendingAmount
+                            );
+                          }}
+
+                          style={{
+                            background:
+                              "#2563eb",
+
+                            color:
+                              "#fff",
+
+                            border:
+                              "none",
+
+                            padding:
+                              "8px 14px",
+
+                            borderRadius:
+                              "6px",
+
+                            cursor:
+                              "pointer",
+                          }}
+                        >
+                          Pay
+                        </button>
+                      )}
+
+                    </td>
+
+                  </tr>
+                )
+              )
+            )}
+
           </tbody>
+
         </table>
+
       </div>
 
-      {/* 🔥 MUI Dialog */}
-      <Dialog open={!!selected} onClose={() => setSelected(null)}>
-        <DialogTitle>Pay Provider</DialogTitle>
+      {/* =====================================================
+          PAY MODAL
+      ===================================================== */}
+
+      <Dialog
+        open={!!selected}
+        onClose={() =>
+          setSelected(null)
+        }
+        fullWidth
+        maxWidth="xs"
+      >
+
+        <DialogTitle>
+          Pay Provider
+        </DialogTitle>
 
         <DialogContent>
+
           {selected && (
-            <>
-              <p><b>{selected.name}</b></p>
-              <p>Pending: ₹{selected.pending}</p>
+
+            <div
+              style={{
+                marginTop: "10px",
+              }}
+            >
+
+              <p>
+
+                <b>
+                  {
+                    selected.providerName
+                  }
+                </b>
+
+              </p>
+
+              <p>
+                Pending Amount:
+                {" "}
+                <b>
+                  ₹
+                  {formatMoney(
+                    selected.pendingAmount
+                  )}
+                </b>
+              </p>
 
               <TextField
                 fullWidth
                 label="Enter Amount"
                 type="number"
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                style={{ marginTop: "10px" }}
+                onChange={(e) =>
+                  setAmount(
+                    e.target.value
+                  )
+                }
+
+                style={{
+                  marginTop:
+                    "10px",
+                }}
               />
-            </>
+
+            </div>
           )}
+
         </DialogContent>
 
         <DialogActions>
-          <Button onClick={() => setSelected(null)}>Cancel</Button>
-          <Button variant="contained" onClick={handlePay}>
-            Pay
+
+          <Button
+            onClick={() =>
+              setSelected(null)
+            }
+          >
+            Cancel
           </Button>
+
+          <Button
+            variant="contained"
+            onClick={handlePay}
+            disabled={payLoading}
+          >
+            {payLoading
+              ? "Processing..."
+              : "Pay"}
+          </Button>
+
         </DialogActions>
+
       </Dialog>
+
     </div>
   );
 }
+
+// ================= STYLES =================
+
+const cardStyle = {
+  background: "#fff",
+  padding: "20px",
+  borderRadius: "12px",
+  boxShadow:
+    "0 2px 10px rgba(0,0,0,0.08)",
+};
+
+const labelStyle = {
+  margin: 0,
+  color: "#6b7280",
+  fontSize: "14px",
+};
+
+const amountStyle = {
+  marginTop: "10px",
+  marginBottom: 0,
+};
+
+const thStyle = {
+  padding: "14px",
+  textAlign: "left",
+  fontSize: "14px",
+};
+
+const tdStyle = {
+  padding: "14px",
+  borderBottom:
+    "1px solid #eee",
+  fontSize: "14px",
+};
+
+const emptyStyle = {
+  textAlign: "center",
+  padding: "40px",
+};

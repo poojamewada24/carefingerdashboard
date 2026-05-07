@@ -42,7 +42,7 @@ export default function AdminLogin() {
     e.preventDefault();
   
     if (AUTO_LOGIN) {
-      navigate("/admin/cities");
+      navigate("/admin/patient");
       return;
     }
   
@@ -75,7 +75,7 @@ export default function AdminLogin() {
         Cookies.remove("adminRememberMe");
       }
   
-      navigate("/admin/cities");
+      navigate("/admin/patient");
     } catch (err) {
       showError(
         err?.response?.data?.message || "Server error. Please try again."
