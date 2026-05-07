@@ -16,6 +16,9 @@ let local_server_link_react_provider= APL_LINK + "api/provider/";
 const login_admin = local_server_link_react + "admin_login";
 const get_all_users = local_server_link_react + "users";
 const users_status = local_server_link_react + "user-status";
+const all_bookings = local_server_link_react + "all-bookings";
+const live_bookings = local_server_link_react + "live-bookings";
+const completed_bookings = local_server_link_react + "completed-bookings";
 
 /* ================= Provider APIS ================= */
 const get_providers = local_server_link_react_provider + "get_providers";
@@ -140,6 +143,9 @@ export {
   approved_providers,
   training,
   quiz,
+  all_bookings,
+  live_bookings,
+  completed_bookings,
   get_all_cities,
   delete_city_endpoint,
   create_city_endpoint,
