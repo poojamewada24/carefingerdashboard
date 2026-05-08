@@ -24,6 +24,8 @@ const pay_provider = local_server_link_react + "pay-provider";
 const transactions = local_server_link_react + "transactions";
 const dashboard_summary = local_server_link_react + "dashboard-summary";
 const dashboard_analytics = local_server_link_react + "dashboard-analytics";
+const get_company_settings = local_server_link_react + "get-company-settings";
+const update_company_settings = local_server_link_react + "update-company-settings";
 
 /* ================= Provider APIS ================= */
 const get_providers = local_server_link_react_provider + "get_providers";
@@ -72,10 +74,6 @@ const admin_update_status_service_endpoint = local_server_link_react + "admin_up
 
 // Report APIs
 const driver_earning_report_endpoint = local_server_link_react + "driver_earning_report";
-
-// Profile Settings APIs
-const get_admin_profile_endpoint = local_server_link_react + "get_admin_profile_data";
-const save_admin_profile_endpoint = local_server_link_react + "save_admin_profile_data";
 
 
 // Policy  APIs
@@ -156,6 +154,8 @@ export {
   transactions,
   dashboard_summary,
   dashboard_analytics,
+  get_company_settings,
+  update_company_settings,
   get_all_cities,
   delete_city_endpoint,
   create_city_endpoint,
@@ -173,8 +173,7 @@ export {
   admin_get_services_endpoint,
   admin_update_status_service_endpoint,
   driver_earning_report_endpoint,
-  get_admin_profile_endpoint,
-  save_admin_profile_endpoint,
+ 
   save_terms_condition,
   get_user_terms,
   get_driver_terms,
