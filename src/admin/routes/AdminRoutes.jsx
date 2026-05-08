@@ -26,6 +26,7 @@ export default function AdminRoutes() {
       {/* <Route path="/" element={<Navigate to="/admin/cities" replace />} /> */}
       <Route path="/" element={<AdminLogin/>} />
       <Route path="/admin" element={<AdminLayout />}>
+
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="cities" element={<CityList />} />
         <Route path="patient" element={<PatientList />} />

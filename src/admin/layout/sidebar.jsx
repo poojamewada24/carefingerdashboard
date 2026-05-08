@@ -18,6 +18,16 @@ export default function Sidebar({ isOpen }) {
       ]
     },
     {
+      section: 'Dashboard',
+      items: [
+        {
+          path: '/admin/dashboard',
+          label: 'Dashboard',
+          icon: '👤'
+        }
+      ]
+    },
+    {
       section: 'User Management',
       items: [
         {
