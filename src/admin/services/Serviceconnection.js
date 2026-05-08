@@ -77,12 +77,17 @@ const driver_earning_report_endpoint = local_server_link_react + "driver_earning
 
 
 // Policy  APIs
+//T&C 
 const save_terms_condition = local_server_link_react + "save_terms_condition";
 const get_user_terms = local_server_link_react + "get_user_terms";
-const get_driver_terms = local_server_link_react + "get_driver_terms";
+const get_provider_terms = local_server_link_react + "get_provider_terms";
+
+//PP 
+
 const save_privacy_policy = local_server_link_react + "save_privacy_policy";
 const get_user_privacy = local_server_link_react + "get_user_privacy";
-const get_driver_privacy = local_server_link_react + "get_driver_privacy";
+const get_provider_privacy = local_server_link_react + "get_provider_privacy";
+
 /* ================= HELPERS ================= */
 const getFreshToken = () => retrieveData("care_admin_token");
 
@@ -176,8 +181,9 @@ export {
  
   save_terms_condition,
   get_user_terms,
-  get_driver_terms,
   save_privacy_policy,
   get_user_privacy,
-  get_driver_privacy
+  get_provider_terms
+  ,
+  get_provider_privacy
 };

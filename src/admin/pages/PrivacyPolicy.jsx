@@ -7,7 +7,7 @@ import {
   server_post_json,
   save_privacy_policy,
   get_user_privacy,
-  get_driver_privacy,
+  get_provider_privacy,
 } from "../services/Serviceconnection";
 
 import "../layout/Css/TermsCondition.css";
@@ -31,7 +31,7 @@ export default function PrivacyPolicy() {
   const fetchTerms = async (type) => {
     try {
       setLoading(true);
-      const endpoint = type === "user" ? get_user_privacy : get_driver_privacy;
+      const endpoint = type === "user" ? get_user_privacy : get_provider_privacy;
       const res = await server_post_json(endpoint, {});
 
       if (res?.data?.success) {
@@ -93,11 +93,11 @@ export default function PrivacyPolicy() {
             Patient Privacy Policy
           </button>
           <button
-            className={`tab ${activeTab === "driver" ? "active" : ""}`}
-            onClick={() => setActiveTab("driver")}
+            className={`tab ${activeTab === "provider" ? "active" : ""}`}
+            onClick={() => setActiveTab("provider")}
             disabled={loading}
           >
-            Driver Privacy Policy
+            Provider Privacy Policy
           </button>
         </div>
 
@@ -105,7 +105,7 @@ export default function PrivacyPolicy() {
           {loading ? (
             <div className="loading-overlay">
               <div className="spinner"></div>
-              <p>{activeTab === "user" ? "Loading user terms..." : "Loading driver terms..."}</p>
+              <p>{activeTab === "user" ? "Loading user terms..." : "Loading provider terms..."}</p>
             </div>
           ) : (
             <CKEditor

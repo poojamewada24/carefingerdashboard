@@ -7,7 +7,7 @@ import {
   server_post_json,
   save_terms_condition,
   get_user_terms,
-  get_driver_terms,
+  get_provider_terms,
 } from "../services/Serviceconnection";
 
 import "../layout/Css/TermsCondition.css";
@@ -31,7 +31,7 @@ export default function TermsCondition() {
   const fetchTerms = async (type) => {
     try {
       setLoading(true);
-      const endpoint = type === "user" ? get_user_terms : get_driver_terms;
+      const endpoint = type === "user" ? get_user_terms : get_provider_terms;
       const res = await server_post_json(endpoint, {});
 
       if (res?.data?.success) {
@@ -93,11 +93,11 @@ export default function TermsCondition() {
             Patient Terms
           </button>
           <button
-            className={`tab ${activeTab === "driver" ? "active" : ""}`}
-            onClick={() => setActiveTab("driver")}
+            className={`tab ${activeTab === "provider" ? "active" : ""}`}
+            onClick={() => setActiveTab("provider")}
             disabled={loading}
           >
-            Driver Terms
+            Provider Terms
           </button>
         </div>
 
@@ -105,7 +105,7 @@ export default function TermsCondition() {
           {loading ? (
             <div className="loading-overlay">
               <div className="spinner"></div>
-              <p>{activeTab === "user" ? "Loading user terms..." : "Loading driver terms..."}</p>
+              <p>{activeTab === "user" ? "Loading user terms..." : "Loading provider terms..."}</p>
             </div>
           ) : (
             <CKEditor
