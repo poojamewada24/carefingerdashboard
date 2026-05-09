@@ -20,6 +20,7 @@ import ProviderPayouts from "../pages/ProviderPayouts.jsx";
 import AdminDashboard from "../pages/AdminDashboard.jsx";
 import ApprovedProviders from "../pages/ApprovedProviders.jsx";
 import CompanySetting from "../pages/CompanySetting.jsx";
+import Plans from "../pages/Plans.jsx";
 export default function AdminRoutes() {
   return (
     <Routes>
@@ -37,6 +38,8 @@ export default function AdminRoutes() {
         <Route path="transactions" element={<Transactions />} />
         <Route path="provider-payouts" element={<ProviderPayouts />} />
         <Route path="approved-providers" element={<ApprovedProviders />} />
+        <Route path="withdraw-requests" element={<WithdrawRequests />} />
+        <Route path="Plans" element={<Plans />} />
         <Route path="withdraw-requests" element={<WithdrawRequests />} />
         <Route path="complaints" element={<ComplaintsList />} />
         <Route path="complaint/:rideNumber" element={<ComplaintDetail />} />

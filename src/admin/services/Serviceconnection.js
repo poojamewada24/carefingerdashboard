@@ -26,6 +26,11 @@ const dashboard_summary = local_server_link_react + "dashboard-summary";
 const dashboard_analytics = local_server_link_react + "dashboard-analytics";
 const get_company_settings = local_server_link_react + "get-company-settings";
 const update_company_settings = local_server_link_react + "update-company-settings";
+const create_plan = local_server_link_react + "create-plan";
+const get_plans = local_server_link_react + "get-plans";
+const update_plan = local_server_link_react + "update-plan";
+const delete_plan = local_server_link_react + "delete-plan";
+
 
 /* ================= Provider APIS ================= */
 const get_providers = local_server_link_react_provider + "get_providers";
@@ -161,6 +166,10 @@ export {
   dashboard_analytics,
   get_company_settings,
   update_company_settings,
+  create_plan,
+  get_plans,
+  update_plan,
+  delete_plan,
   get_all_cities,
   delete_city_endpoint,
   create_city_endpoint,
