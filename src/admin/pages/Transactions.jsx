@@ -21,7 +21,6 @@ import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 
 export default function Transactions() {
-
   // ================= STATES =================
   const [transactionsData, setTransactionsData] = useState([]);
   const [summary, setSummary] = useState({});
@@ -31,66 +30,40 @@ export default function Transactions() {
 
   // ================= FETCH =================
   const fetchTransactions = async () => {
-
     try {
-  
       setLoading(true);
-  
-      const response = await server_post_json(
-        transactions,
-        {}
-      );
-  
-      console.log(
-        "TRANSACTION RESPONSE:",
-        response
-      );
-  
+
+      const response = await server_post_json(transactions, {});
+
+      console.log("TRANSACTION RESPONSE:", response);
+
       // 🔥 ACTUAL API DATA
       const apiData = response?.data;
-  
+
       if (apiData?.success) {
-  
-        setTransactionsData(
-          apiData?.data?.transactions || []
-        );
-  
-        setSummary(
-          apiData?.data?.summary || {}
-        );
+        setTransactionsData(apiData?.data?.transactions || []);
+
+        setSummary(apiData?.data?.summary || {});
       }
-  
     } catch (error) {
-  
-      console.log(
-        "TRANSACTION FETCH ERROR:",
-        error
-      );
-  
+      console.log("TRANSACTION FETCH ERROR:", error);
     } finally {
-  
       setLoading(false);
     }
   };
 
   // ================= INITIAL LOAD =================
   useEffect(() => {
-
     fetchTransactions();
-
   }, []);
 
   // ================= SEARCH FILTER =================
   const filtered = transactionsData.filter((t) => {
+    const bookingId = t?._id || "";
 
-    const bookingId =
-      t?._id || "";
+    const patientName = t?.patientId?.name || "";
 
-    const patientName =
-      t?.patientId?.name || "";
-
-    const providerName =
-      t?.providerId?.name || "";
+    const providerName = t?.providerId?.name || "";
 
     return `${bookingId} ${patientName} ${providerName}`
       .toLowerCase()
@@ -99,14 +72,11 @@ export default function Transactions() {
 
   // ================= FORMAT MONEY =================
   const formatMoney = (amount) => {
-
     return Number(amount || 0).toFixed(2);
   };
 
   return (
-
     <div style={{ padding: "20px" }}>
-
       {/* ================= HEADER ================= */}
 
       <div
@@ -117,7 +87,6 @@ export default function Transactions() {
           marginBottom: "25px",
         }}
       >
-
         <h2
           style={{
             margin: 0,
@@ -126,13 +95,9 @@ export default function Transactions() {
           Transactions
         </h2>
 
-        <Button
-          variant="contained"
-          onClick={fetchTransactions}
-        >
+        <Button variant="contained" onClick={fetchTransactions}>
           Refresh
         </Button>
-
       </div>
 
       {/* ================= SUMMARY ================= */}
@@ -140,19 +105,15 @@ export default function Transactions() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns:
-            "repeat(auto-fit,minmax(220px,1fr))",
+          gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
           gap: "18px",
           marginBottom: "25px",
         }}
       >
-
         {/* Revenue */}
 
         <div style={cardStyle}>
-          <p style={labelStyle}>
-            Total Revenue
-          </p>
+          <p style={labelStyle}>Total Revenue</p>
 
           <h2
             style={{
@@ -167,9 +128,7 @@ export default function Transactions() {
         {/* Provider Paid */}
 
         <div style={cardStyle}>
-          <p style={labelStyle}>
-            Provider Paid
-          </p>
+          <p style={labelStyle}>Provider Paid</p>
 
           <h2
             style={{
@@ -184,9 +143,7 @@ export default function Transactions() {
         {/* Profit */}
 
         <div style={cardStyle}>
-          <p style={labelStyle}>
-            Platform Profit
-          </p>
+          <p style={labelStyle}>Platform Profit</p>
 
           <h2
             style={{
@@ -201,15 +158,10 @@ export default function Transactions() {
         {/* Transactions */}
 
         <div style={cardStyle}>
-          <p style={labelStyle}>
-            Total Transactions
-          </p>
+          <p style={labelStyle}>Total Transactions</p>
 
-          <h2 style={amountStyle}>
-            {summary?.totalTransactions || 0}
-          </h2>
+          <h2 style={amountStyle}>{summary?.totalTransactions || 0}</h2>
         </div>
-
       </div>
 
       {/* ================= SEARCH ================= */}
@@ -217,9 +169,7 @@ export default function Transactions() {
       <input
         placeholder="Search by booking ID, patient, provider..."
         value={search}
-        onChange={(e) =>
-          setSearch(e.target.value)
-        }
+        onChange={(e) => setSearch(e.target.value)}
         style={{
           width: "100%",
           maxWidth: "400px",
@@ -238,23 +188,17 @@ export default function Transactions() {
           background: "#fff",
           borderRadius: "12px",
           overflowX: "auto",
-          boxShadow:
-            "0 2px 10px rgba(0,0,0,0.08)",
+          boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
         }}
       >
-
         <table
           style={{
             width: "100%",
             borderCollapse: "collapse",
           }}
         >
-
           <thead>
-
-            <tr
-
-            >
+            <tr>
               <th style={thStyle}>#</th>
               <th style={thStyle}>Booking ID</th>
               <th style={thStyle}>Patient</th>
@@ -266,58 +210,33 @@ export default function Transactions() {
               <th style={thStyle}>Date</th>
               <th style={thStyle}>Action</th>
             </tr>
-
           </thead>
 
           <tbody>
-
             {loading ? (
-
               <tr>
-                <td
-                  colSpan="10"
-                  style={emptyStyle}
-                >
+                <td colSpan="10" style={emptyStyle}>
                   Loading...
                 </td>
               </tr>
-
             ) : filtered.length === 0 ? (
-
               <tr>
-                <td
-                  colSpan="10"
-                  style={emptyStyle}
-                >
+                <td colSpan="10" style={emptyStyle}>
                   No Transactions Found
                 </td>
               </tr>
-
             ) : (
-
               filtered.map((t, i) => (
-
                 <tr key={t?._id}>
+                  <td style={tdStyle}>{i + 1}</td>
 
-                  <td style={tdStyle}>
-                    {i + 1}
-                  </td>
+                  <td style={tdStyle}>{t?._id?.slice(-6)}</td>
 
-                  <td style={tdStyle}>
-                    {t?._id?.slice(-6)}
-                  </td>
+                  <td style={tdStyle}>{t?.patientId?.name || "N/A"}</td>
 
-                  <td style={tdStyle}>
-                    {t?.patientId?.name || "N/A"}
-                  </td>
+                  <td style={tdStyle}>{t?.providerId?.name || "N/A"}</td>
 
-                  <td style={tdStyle}>
-                    {t?.providerId?.name || "N/A"}
-                  </td>
-
-                  <td style={tdStyle}>
-                    ₹{formatMoney(t?.clientAmount)}
-                  </td>
+                  <td style={tdStyle}>₹{formatMoney(t?.clientAmount)}</td>
 
                   <td
                     style={{
@@ -340,15 +259,12 @@ export default function Transactions() {
                   </td>
 
                   <td style={tdStyle}>
-
                     <span
                       style={{
                         background:
-                          t?.status === "completed"
-                            ? "#22c55e"
-                            : "#f59e0b",
+                          t?.status === "completed" ? "#1976D2" : "#f59e0b",
                         color: "#fff",
-                        padding: "4px 10px",
+                        padding: "8px 12px",
                         borderRadius: "20px",
                         fontSize: "12px",
                         textTransform: "capitalize",
@@ -356,25 +272,21 @@ export default function Transactions() {
                     >
                       {t?.status}
                     </span>
-
                   </td>
 
                   <td style={tdStyle}>
-                    {new Date(
-                      t?.createdAt
-                    ).toLocaleDateString()}
+                    {new Date(t?.createdAt).toLocaleDateString()}
                   </td>
 
                   <td style={tdStyle}>
-
                     <button
-                      onClick={() =>
-                        setSelected(t)
-                      }
+                      onClick={() => setSelected(t)}
                       style={{
                         border: "none",
-                        background: "#111827",
+                        background: "#1976D2",
                         color: "#fff",
+                        height: "40px",
+                        width: "120px",
                         padding: "7px 14px",
                         borderRadius: "6px",
                         cursor: "pointer",
@@ -382,177 +294,229 @@ export default function Transactions() {
                     >
                       View
                     </button>
-
                   </td>
-
                 </tr>
-
               ))
             )}
-
           </tbody>
-
         </table>
-
       </div>
 
       {/* ================= MODAL ================= */}
 
       <Dialog
-        open={!!selected}
-        onClose={() => setSelected(null)}
-        fullWidth
-        maxWidth="sm"
-      >
+  open={!!selected}
+  onClose={() => setSelected(null)}
+  fullWidth
+  maxWidth="md"
+  PaperProps={{
+    sx: {
+      borderRadius: "14px",
+      overflow: "hidden",
+    },
+  }}
+>
+  {/* HEADER */}
+  <DialogTitle
+    sx={{
+      background: "#1976D2",
+      color: "#fff",
+      textAlign: "center",
+      fontSize: "34px",
+      fontWeight: "500",
+      py: 3,
+    }}
+  >
+    Transaction Details
+  </DialogTitle>
 
-        <DialogTitle>
-          Transaction Details
-        </DialogTitle>
+  {/* CONTENT */}
+  <DialogContent
+    dividers
+    sx={{
+      background: "#eef3f8",
+      maxHeight: "70vh",
+      overflowY: "auto",
+      p: 3,
+    }}
+  >
+    {selected && (
+      <>
+        {/* BASIC INFO */}
+        <div style={detailCard}>
+          <h2 style={sectionTitle}>
+            Basic Info
+          </h2>
 
-        <DialogContent dividers>
+          <p>
+            <b>Booking ID:</b>{" "}
+            {selected?._id}
+          </p>
 
-          {selected && (
+          <p>
+            <b>Status:</b>{" "}
+            {selected?.status}
+          </p>
 
-            <div
-              style={{
-                lineHeight: "2.2",
-              }}
-            >
+          <p>
+            <b>Created At:</b>{" "}
+            {new Date(
+              selected?.createdAt
+            ).toLocaleString()}
+          </p>
+        </div>
 
-              <p>
-                <b>Booking ID:</b>{" "}
-                {selected?._id}
-              </p>
+        {/* PATIENT INFO */}
+        <div style={detailCard}>
+          <h2 style={sectionTitle}>
+            Patient Info
+          </h2>
 
-              <p>
-                <PersonIcon
-                  fontSize="small"
-                />{" "}
-                <b>Patient:</b>{" "}
-                {
-                  selected?.patientId?.name
-                }
-              </p>
-
-              <p>
-                <b>Patient Phone:</b>{" "}
-                {
-                  selected?.patientId
-                    ?.phoneNumber
-                }
-              </p>
-
-              <hr />
-
-              <p>
-                <LocalHospitalIcon
-                  fontSize="small"
-                />{" "}
-                <b>Provider:</b>{" "}
-                {
-                  selected?.providerId
-                    ?.name
-                }
-              </p>
-
-              <p>
-                <b>Provider Phone:</b>{" "}
-                {
-                  selected?.providerId
-                    ?.phone
-                }
-              </p>
-
-              <hr />
-
-              <p>
-                <CurrencyRupeeIcon
-                  fontSize="small"
-                />{" "}
-                <b>Total Paid:</b> ₹
-                {formatMoney(
-                  selected?.clientAmount
-                )}
-              </p>
-
-              <p>
-                <b>Provider Earned:</b> ₹
-                {formatMoney(
-                  selected?.providerAmount
-                )}
-              </p>
-
-              <p>
-                <b>Platform Profit:</b> ₹
-                {formatMoney(
-                  selected?.profit
-                )}
-              </p>
-
-              <p>
-                <b>Duration:</b>{" "}
-                {selected?.duration} Min
-              </p>
-
-              <p>
-                <b>Rate Per Minute:</b> ₹
-                {formatMoney(
-                  selected?.ratePerMinute
-                )}
-              </p>
-
-              <p>
-                <b>Status:</b>{" "}
-                {selected?.status}
-              </p>
-
-              <p>
-                <b>OTP Verified:</b>{" "}
-                {selected?.isOtpVerified
-                  ? "Yes"
-                  : "No"}
-              </p>
-
-              <p>
-                <b>Start Time:</b>{" "}
-                {new Date(
-                  selected?.startTime
-                ).toLocaleString()}
-              </p>
-
-              <p>
-                <b>End Time:</b>{" "}
-                {new Date(
-                  selected?.endTime
-                ).toLocaleString()}
-              </p>
-
-              <p>
-                <b>Created At:</b>{" "}
-                {new Date(
-                  selected?.createdAt
-                ).toLocaleString()}
-              </p>
-
-            </div>
-          )}
-
-        </DialogContent>
-
-        <DialogActions>
-
-          <Button
-            variant="contained"
-            onClick={() =>
-              setSelected(null)
+          <p>
+            <PersonIcon fontSize="small" />{" "}
+            <b>Patient:</b>{" "}
+            {
+              selected?.patientId
+                ?.name
             }
-          >
-            Close
-          </Button>
+          </p>
 
-        </DialogActions>
+          <p>
+            <b>Patient Phone:</b>{" "}
+            {
+              selected?.patientId
+                ?.phoneNumber
+            }
+          </p>
+        </div>
 
-      </Dialog>
+        {/* PROVIDER INFO */}
+        <div style={detailCard}>
+          <h2 style={sectionTitle}>
+            Provider Info
+          </h2>
+
+          <p>
+            <LocalHospitalIcon fontSize="small" />{" "}
+            <b>Provider:</b>{" "}
+            {
+              selected?.providerId
+                ?.name
+            }
+          </p>
+
+          <p>
+            <b>Provider Phone:</b>{" "}
+            {
+              selected?.providerId
+                ?.phone
+            }
+          </p>
+        </div>
+
+        {/* PAYMENT INFO */}
+        <div style={detailCard}>
+          <h2 style={sectionTitle}>
+            Payment Info
+          </h2>
+
+          <p>
+            <CurrencyRupeeIcon fontSize="small" />{" "}
+            <b>Total Paid:</b> ₹
+            {formatMoney(
+              selected?.clientAmount
+            )}
+          </p>
+
+          <p>
+            <b>Provider Earned:</b> ₹
+            {formatMoney(
+              selected?.providerAmount
+            )}
+          </p>
+
+          <p>
+            <b>Platform Profit:</b> ₹
+            {formatMoney(
+              selected?.profit
+            )}
+          </p>
+
+          <p>
+            <b>Rate Per Minute:</b> ₹
+            {formatMoney(
+              selected?.ratePerMinute
+            )}
+          </p>
+        </div>
+
+        {/* TIME INFO */}
+        <div style={detailCard}>
+          <h2 style={sectionTitle}>
+            Time Info
+          </h2>
+
+          <p>
+            <b>Duration:</b>{" "}
+            {selected?.duration} Min
+          </p>
+
+          <p>
+            <b>Start Time:</b>{" "}
+            {new Date(
+              selected?.startTime
+            ).toLocaleString()}
+          </p>
+
+          <p>
+            <b>End Time:</b>{" "}
+            {new Date(
+              selected?.endTime
+            ).toLocaleString()}
+          </p>
+        </div>
+
+        {/* VERIFICATION */}
+        <div style={detailCard}>
+          <h2 style={sectionTitle}>
+            Verification
+          </h2>
+
+          <p>
+            <b>OTP Verified:</b>{" "}
+            {selected?.isOtpVerified
+              ? "Yes"
+              : "No"}
+          </p>
+        </div>
+      </>
+    )}
+  </DialogContent>
+
+  {/* FOOTER */}
+  <DialogActions
+    sx={{
+      px: 3,
+      py: 2,
+      background: "#fff",
+    }}
+  >
+    <Button
+      onClick={() =>
+        setSelected(null)
+      }
+      sx={{
+        color: "#1976D2",
+        fontSize: "18px",
+        fontWeight: "500",
+        textTransform: "uppercase",
+      }}
+    >
+      Close
+    </Button>
+  </DialogActions>
+</Dialog>
+
 
     </div>
   );
@@ -564,8 +528,7 @@ const cardStyle = {
   background: "#fff",
   padding: "20px",
   borderRadius: "12px",
-  boxShadow:
-    "0 2px 10px rgba(0,0,0,0.08)",
+  boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
 };
 
 const labelStyle = {
@@ -594,4 +557,23 @@ const tdStyle = {
 const emptyStyle = {
   textAlign: "center",
   padding: "40px",
+};
+
+/* ================= STYLES ================= */
+
+const detailCard = {
+  background: "#fff",
+  borderRadius: "14px",
+  padding: "22px",
+  marginBottom: "18px",
+  boxShadow:
+    "0 6px 15px rgba(0,0,0,0.08)",
+};
+
+const sectionTitle = {
+  marginTop: 0,
+  marginBottom: "15px",
+  color: "#1976D2",
+  fontSize: "32px",
+  fontWeight: "500",
 };

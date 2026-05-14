@@ -31,24 +31,30 @@ import {
 } from "../services/Serviceconnection.js";
 
 export default function CompanySetting() {
-
   // =====================================================
   // COMMON STYLE
   // =====================================================
 
   const inputStyle = {
-
     InputLabelProps: {
       shrink: true,
     },
 
     sx: {
-
       "& .MuiOutlinedInput-root": {
-
         borderRadius: "12px",
-
         background: "#fff",
+        marginTop: "6px", // 🔥 line ke niche proper spacing
+      },
+
+      "& .MuiInputLabel-root": {
+        background: "#fff",
+        padding: "0 6px",
+        color: "#6b7280",
+      },
+
+      "& .MuiInputLabel-shrink": {
+        transform: "translate(14px, -9px) scale(0.85)",
       },
     },
   };
@@ -57,93 +63,54 @@ export default function CompanySetting() {
   // STATES
   // =====================================================
 
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
 
-  const [open, setOpen] =
-    useState(false);
-
-  const [message, setMessage] =
-    useState("");
-
-  const [form, setForm] =
-    useState({
-
-      companyName: "",
-
-      supportEmail: "",
-
-      supportPhone: "",
-
-      clientRatePerMinute: "",
-
-      providerRatePerMinute: "",
-
-      minimumWalletBalance: "",
-
-      gstPercentage: "",
-
-      platformFee: "",
-
-      maintenanceMode: false,
-
-      appVersion: "",
-
-      companyAddress: "",
-
-      city: "",
-
-      state: "",
-
-      country: "",
-    });
+  const [form, setForm] = useState({
+    companyName: "",
+    supportEmail: "",
+    supportPhone: "",
+    clientRatePerMinute: "",
+    providerRatePerMinute: "",
+    minimumWalletBalance: "",
+    gstPercentage: "",
+    platformFee: "",
+    maintenanceMode: false,
+    appVersion: "",
+    companyAddress: "",
+    city: "",
+    state: "",
+    country: "",
+  });
 
   // =====================================================
   // FETCH SETTINGS
   // =====================================================
 
   const fetchSettings = async () => {
-
     try {
-
       setLoading(true);
 
-      const response =
-        await server_post_json(
-          get_company_settings,
-          {}
-        );
-
-      console.log(
-        "COMPANY SETTINGS:",
-        response
+      const response = await server_post_json(
+        get_company_settings,
+        {}
       );
 
-      const data =
-        response?.data;
+      const data = response?.data;
 
       if (data?.success) {
-
         setForm(data.data);
       }
-
     } catch (error) {
-
-      console.error(
-        "SETTINGS ERROR:",
-        error
-      );
-
+      console.error("SETTINGS ERROR:", error);
     } finally {
-
       setLoading(false);
     }
   };
 
   useEffect(() => {
-
     fetchSettings();
-
   }, []);
 
   // =====================================================
@@ -151,16 +118,10 @@ export default function CompanySetting() {
   // =====================================================
 
   const handleChange = (e) => {
-
-    const {
-      name,
-      value,
-    } = e.target;
+    const { name, value } = e.target;
 
     setForm((prev) => ({
-
       ...prev,
-
       [name]: value,
     }));
   };
@@ -170,43 +131,26 @@ export default function CompanySetting() {
   // =====================================================
 
   const saveSettings = async () => {
-
     try {
-
       setLoading(true);
 
-      const response =
-        await server_post_json(
-          update_company_settings,
-          form
-        );
-
-      console.log(
-        "UPDATE RESPONSE:",
-        response
+      const response = await server_post_json(
+        update_company_settings,
+        form
       );
 
-      const data =
-        response?.data;
+      const data = response?.data;
 
       if (data?.success) {
-
         setMessage(
           "Company settings updated successfully 😎"
         );
 
         setOpen(true);
       }
-
     } catch (error) {
-
-      console.error(
-        "UPDATE ERROR:",
-        error
-      );
-
+      console.error("UPDATE ERROR:", error);
     } finally {
-
       setLoading(false);
     }
   };
@@ -216,16 +160,8 @@ export default function CompanySetting() {
   // =====================================================
 
   return (
-
-    <div
-      style={{
-        padding: "25px",
-      }}
-    >
-
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
+    <div style={{ padding: "25px" }}>
+      {/* HEADER */}
 
       <div
         style={{
@@ -235,7 +171,6 @@ export default function CompanySetting() {
           marginBottom: "25px",
         }}
       >
-
         <div
           style={{
             width: "55px",
@@ -243,21 +178,16 @@ export default function CompanySetting() {
             borderRadius: "14px",
             background:
               "linear-gradient(135deg,#111827,#1f2937)",
-
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-
             color: "#fff",
           }}
         >
-
           <Settings size={28} />
-
         </div>
 
         <div>
-
           <h1
             style={{
               margin: 0,
@@ -277,56 +207,39 @@ export default function CompanySetting() {
             Manage pricing, support,
             maintenance & company details
           </p>
-
         </div>
-
       </div>
 
-      {/* =====================================================
-          MAINTENANCE ALERT
-      ===================================================== */}
+      {/* ALERT */}
 
       <Alert
         severity="warning"
-
         icon={<ShieldAlert size={20} />}
-
         style={{
           marginBottom: "20px",
           borderRadius: "12px",
         }}
       >
-
-        <b>Maintenance Mode:</b>
-        {" "}
+        <b>Maintenance Mode:</b>{" "}
         If enabled, users will not be able
         to use the app normally.
         Booking, login and services can be
         temporarily blocked during server
         maintenance or updates.
-
       </Alert>
 
-      {/* =====================================================
-          MAIN CARD
-      ===================================================== */}
+      {/* MAIN CARD */}
 
       <div
         style={{
           background: "#fff",
-
           borderRadius: "20px",
-
           padding: "30px",
-
           boxShadow:
             "0 15px 40px rgba(0,0,0,0.08)",
         }}
       >
-
-        {/* =====================================================
-            SECTION TITLE
-        ===================================================== */}
+        {/* TITLE */}
 
         <div
           style={{
@@ -336,7 +249,6 @@ export default function CompanySetting() {
             marginBottom: "25px",
           }}
         >
-
           <Building2
             size={22}
             color="#111827"
@@ -350,24 +262,18 @@ export default function CompanySetting() {
           >
             Company Information
           </h2>
-
         </div>
 
-        {/* =====================================================
-            GRID
-        ===================================================== */}
+        {/* GRID */}
 
         <div
           style={{
             display: "grid",
-
             gridTemplateColumns:
               "repeat(auto-fit, minmax(280px, 1fr))",
-
             gap: "20px",
           }}
         >
-
           <TextField
             {...inputStyle}
             fullWidth
@@ -401,9 +307,7 @@ export default function CompanySetting() {
             label="Client Rate Per Minute"
             name="clientRatePerMinute"
             type="number"
-            value={
-              form.clientRatePerMinute
-            }
+            value={form.clientRatePerMinute}
             onChange={handleChange}
           />
 
@@ -413,9 +317,7 @@ export default function CompanySetting() {
             label="Provider Rate Per Minute"
             name="providerRatePerMinute"
             type="number"
-            value={
-              form.providerRatePerMinute
-            }
+            value={form.providerRatePerMinute}
             onChange={handleChange}
           />
 
@@ -425,9 +327,7 @@ export default function CompanySetting() {
             label="Minimum Wallet Balance"
             name="minimumWalletBalance"
             type="number"
-            value={
-              form.minimumWalletBalance
-            }
+            value={form.minimumWalletBalance}
             onChange={handleChange}
           />
 
@@ -437,9 +337,7 @@ export default function CompanySetting() {
             label="GST Percentage"
             name="gstPercentage"
             type="number"
-            value={
-              form.gstPercentage
-            }
+            value={form.gstPercentage}
             onChange={handleChange}
           />
 
@@ -488,75 +386,49 @@ export default function CompanySetting() {
             value={form.country}
             onChange={handleChange}
           />
-
         </div>
 
-        {/* =====================================================
-            ADDRESS
-        ===================================================== */}
+        {/* ADDRESS */}
 
-        <div
-          style={{
-            marginTop: "25px",
-          }}
-        >
-
+        <div style={{ marginTop: "25px" }}>
           <TextField
             {...inputStyle}
-
             fullWidth
-
             multiline
-
             rows={4}
-
             label="Company Address"
-
             name="companyAddress"
-
             value={form.companyAddress}
-
             onChange={handleChange}
           />
-
         </div>
 
-        {/* =====================================================
-            MAINTENANCE
-        ===================================================== */}
+        {/* MAINTENANCE */}
 
         <div
           style={{
             marginTop: "25px",
-
             padding: "18px",
-
             borderRadius: "14px",
-
             background:
               form.maintenanceMode
                 ? "#fff7ed"
                 : "#f9fafb",
-
             border:
               form.maintenanceMode
                 ? "1px solid #fdba74"
                 : "1px solid #e5e7eb",
           }}
         >
-
           <div
             style={{
               display: "flex",
               justifyContent:
                 "space-between",
-
               alignItems: "center",
             }}
           >
-
             <div>
-
               <div
                 style={{
                   display: "flex",
@@ -565,13 +437,8 @@ export default function CompanySetting() {
                   marginBottom: "5px",
                 }}
               >
-
                 <Wrench size={18} />
-
-                <b>
-                  Maintenance Mode
-                </b>
-
+                <b>Maintenance Mode</b>
               </div>
 
               <p
@@ -584,120 +451,77 @@ export default function CompanySetting() {
                 Temporarily disable
                 user access to app
               </p>
-
             </div>
 
             <FormControlLabel
-
               control={
-
                 <Switch
-
                   checked={
                     form.maintenanceMode
                   }
-
                   onChange={(e) =>
                     setForm((prev) => ({
-
                       ...prev,
-
                       maintenanceMode:
                         e.target.checked,
                     }))
                   }
                 />
               }
-
               label=""
             />
-
           </div>
-
         </div>
 
-        {/* =====================================================
-            SAVE BUTTON
-        ===================================================== */}
+        {/* SAVE BUTTON */}
 
-        <div
-          style={{
-            marginTop: "30px",
-          }}
-        >
-
+        <div style={{ marginTop: "30px" }}>
           <Button
-
             variant="contained"
-
             onClick={saveSettings}
-
             disabled={loading}
-
             startIcon={
               <IndianRupee size={18} />
             }
-
             style={{
-
               background:
                 "linear-gradient(135deg,#111827,#1f2937)",
-
               padding:
                 "13px 35px",
-
               borderRadius: "12px",
-
               fontWeight: "700",
-
               textTransform:
                 "none",
-
               fontSize: "15px",
             }}
           >
-
             {loading ? (
-
               <CircularProgress
                 size={24}
                 color="inherit"
               />
-
             ) : (
-
               "Save Settings"
             )}
-
           </Button>
-
         </div>
-
       </div>
 
-      {/* =====================================================
-          SUCCESS DIALOG
-      ===================================================== */}
+      {/* SUCCESS DIALOG */}
 
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
       >
-
         <DialogTitle>
           ✅ Success
         </DialogTitle>
 
         <DialogContent>
-
-          <p>
-            {message}
-          </p>
-
+          <p>{message}</p>
         </DialogContent>
 
         <DialogActions>
-
           <Button
             variant="contained"
             onClick={() =>
@@ -706,11 +530,8 @@ export default function CompanySetting() {
           >
             Close
           </Button>
-
         </DialogActions>
-
       </Dialog>
-
     </div>
   );
 }

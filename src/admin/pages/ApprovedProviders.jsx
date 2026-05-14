@@ -573,19 +573,13 @@ export default function ApprovedProviders() {
                     >
 
                       <span
-                        style={{
-                          background:
-                            online
-                              ? "green"
-                              : "red",
-                          color:
-                            "#fff",
-                          padding:
-                            "5px 10px",
-                          borderRadius:
-                            "10px",
-                          fontSize:
-                            "12px",
+                
+                          style={{
+                        backgroundColor: online ? "green" : "#1976D2",
+                        color: "#fff",
+                        padding: "10px 20px",
+                        borderRadius: "10px",
+                        fontSize: "12px",
                         }}
                       >
                         {online
@@ -669,7 +663,7 @@ export default function ApprovedProviders() {
                               provider.status ===
                               "active"
                                 ? "green"
-                                : "red",
+                                : "black",
                           }}
                         >
                           {

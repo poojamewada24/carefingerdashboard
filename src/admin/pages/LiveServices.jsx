@@ -321,13 +321,30 @@ const getLocationName = async (
                   </td>
 
                   {/* VIEW */}
+
                   <td>
-                    <button
-                      onClick={() => getSingleBooking(s._id)}
-                    >
-                      👁
-                    </button>
-                  </td>
+  <button
+    onClick={() => getSingleBooking(s._id)}
+    style={{
+      
+      border: "none",
+      padding: "10px 16px",
+      borderRadius: "8px",
+      cursor: "pointer",
+      fontSize: "18px",
+      fontWeight: "600",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "6px",
+      minWidth: "60px",
+      height: "42px",
+      boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
+    }}
+  >
+    👁
+  </button>
+</td>
 
                 </tr>
               ))

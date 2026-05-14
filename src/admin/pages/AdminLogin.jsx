@@ -87,18 +87,29 @@ export default function AdminLogin() {
   
   return (
     <div className="login-page">
-      <div className="login-card">
+       <div className="login-card">
         {/* Logo + Title */}
-        <div className="logo-container">
+        {/* <div className="logo-container">
           <div className="logo-square">
           CARE FINGER
-          </div>
+          </div> */}
           {/* formform */}
-          <h2 className="signin-title">Sign In</h2>
+          {/* <h2 className="signin-title">Sign In</h2>
           <p className="description">
             To Keep connected with us please login with your personal info.
           </p>
-        </div>
+        </div> */} 
+        <img
+  src="/May_13finger-bg.png"
+  alt="Care Finger-bg Logo"
+  style={{
+    width: "100px",
+    height: "100px",
+    objectFit: "contain",
+      display: "block",
+    margin: "0 auto"
+  }}
+/>
 
         <form onSubmit={handleSubmit}>
   {/* Error Message */}

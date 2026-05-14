@@ -250,9 +250,9 @@ export default function PatientList() {
                   <td style={tdStyle}>
                     <span
                       style={{
-                        backgroundColor: online ? "green" : "red",
+                        backgroundColor: online ? "green" : "#1976D2",
                         color: "#fff",
-                        padding: "5px 10px",
+                        padding: "10px 20px",
                         borderRadius: "10px",
                         fontSize: "12px",
                       }}
@@ -281,7 +281,7 @@ export default function PatientList() {
                         style={{
                           fontSize: "12px",
                           fontWeight: "600",
-                          color: user.status === "active" ? "green" : "red",
+                          color: user.status === "active" ? "green" : "black",
                           textTransform: "lowercase",
                         }}
                       >
@@ -291,14 +291,44 @@ export default function PatientList() {
                   </td>
 
                   {/* ACTION BUTTON */}
-                  <td style={tdStyle}>
+                  {/* <td style={tdStyle}>
                     <button
                       onClick={() => handleViewUser(user._id)}
                       style={viewBtn}
                     >
                       👁 View
                     </button>
-                  </td>
+                  </td> */}
+
+                  <td style={tdStyle}>
+  <button
+    onClick={() => handleViewUser(user._id)}
+    style={{
+      ...viewBtn,
+      padding: "12px 22px",
+      fontSize: "16px",
+      fontWeight: "600",
+      minWidth: "120px",
+      borderRadius: "8px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      background: "#1976D2",
+      gap: "8px",
+    }}
+  >
+    <span
+      style={{
+        fontSize: "22px",
+        lineHeight: "1",
+      }}
+    >
+      👁️
+    </span>
+
+    <span>View</span>
+  </button>
+</td>
                 </tr>
               );
             })}
@@ -306,72 +336,138 @@ export default function PatientList() {
         </table>
       </div>
 
+      
+     
+
       {/* ================= USER DETAIL MODAL ================= */}
-      <Dialog
-        open={!!selectedPatient}
-        onClose={() => setSelectedPatient(null)}
-        fullWidth
-        maxWidth="sm"
+<Dialog
+  open={!!selectedPatient}
+  onClose={() => setSelectedPatient(null)}
+  fullWidth
+  maxWidth="md"
+  PaperProps={{
+    sx: {
+      borderRadius: "8px",
+      overflow: "hidden",
+      boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
+    },
+  }}
+>
+  {/* HEADER */}
+  <DialogTitle
+    sx={{
+      background: "#1976D2",
+      color: "#fff",
+      textAlign: "center",
+      fontSize: "32px",
+      fontWeight: "500",
+      py: 2.5,
+    }}
+  >
+    User Full Details
+  </DialogTitle>
+
+  {/* BODY */}
+  <DialogContent
+    sx={{
+      background: "#eef3f8",
+      padding: "24px",
+    }}
+  >
+    {selectedPatient && (
+      <div
+        style={{
+          display: "grid",
+          gap: "18px",
+        }}
       >
-        <DialogTitle>User Full Details</DialogTitle>
+        {/* BASIC INFO */}
+        <div style={modalCard}>
+          <h3 style={modalHeading}>Basic Info</h3>
 
-        <DialogContent>
-          {selectedPatient && (
-            <div style={{ lineHeight: "2" }}>
-              <h3>Basic Info</h3>
-              <p>
-                <b>Name:</b> {selectedPatient.name}
-              </p>
-              <p>
-                <b>Email:</b> {selectedPatient.email}
-              </p>
-              <p>
-                <b>Phone:</b> {selectedPatient.phoneNumber}
-              </p>
+          <p><b>Name:</b> {selectedPatient.name}</p>
+          <p><b>Email:</b> {selectedPatient.email}</p>
+          <p><b>Phone:</b> {selectedPatient.phoneNumber}</p>
+        </div>
 
-              <hr />
+        {/* STATUS INFO */}
+        <div style={modalCard}>
+          <h3 style={modalHeading}>Status Info</h3>
 
-              <h3>Status Info</h3>
-              <p>
-                <b>Status:</b> {selectedPatient.status}
-              </p>
-              <p>
-                <b>Online:</b>{" "}
-                {isUserOnline(selectedPatient) ? "Online" : "Offline"}
-              </p>
-              <p>
-                <b>Verified:</b> {selectedPatient.isVerified ? "Yes" : "No"}
-              </p>
+          <p><b>Status:</b> {selectedPatient.status}</p>
 
-              <hr />
+          <p>
+            <b>Online:</b>{" "}
+            {isUserOnline(selectedPatient)
+              ? "Online"
+              : "Offline"}
+          </p>
 
-              <h3>Wallet Info</h3>
-              <p>
-                <b>Wallet Balance:</b> ₹{selectedPatient.walletBalance}
-              </p>
-              <p>
-                <b>Total Used:</b> ₹{selectedPatient.totalUsed}
-              </p>
-              <p>
-                <b>Total Recharge:</b> ₹{selectedPatient.totalRecharge}
-              </p>
+          <p>
+            <b>Verified:</b>{" "}
+            {selectedPatient.isVerified
+              ? "Yes"
+              : "No"}
+          </p>
+        </div>
 
-              <hr />
+        {/* WALLET INFO */}
+        <div style={modalCard}>
+          <h3 style={modalHeading}>Wallet Info</h3>
 
-              <h3>Booking Info</h3>
-              <p>
-                <b>Total Bookings:</b> {selectedPatient.totalBookings}
-              </p>
+          <p>
+            <b>Wallet Balance:</b> ₹
+            {selectedPatient.walletBalance}
+          </p>
 
-              <hr />
-            </div>
-          )}
-        </DialogContent>
+          <p>
+            <b>Total Used:</b> ₹
+            {selectedPatient.totalUsed}
+          </p>
 
-        <DialogActions>
-          <Button onClick={() => setSelectedPatient(null)}>Close</Button>
-        </DialogActions>
-      </Dialog>
+          <p>
+            <b>Total Recharge:</b> ₹
+            {selectedPatient.totalRecharge}
+          </p>
+        </div>
+
+        {/* BOOKING INFO */}
+        <div style={modalCard}>
+          <h3 style={modalHeading}>Booking Info</h3>
+
+          <p>
+            <b>Total Bookings:</b>{" "}
+            {selectedPatient.totalBookings}
+          </p>
+        </div>
+      </div>
+    )}
+  </DialogContent>
+
+  {/* FOOTER */}
+  <DialogActions
+    sx={{
+      background: "#fff",
+      padding: "16px 24px",
+      justifyContent: "flex-end",
+    }}
+  >
+    <Button
+      onClick={() => setSelectedPatient(null)}
+      sx={{
+        color: "#1976D2",
+        fontSize: "18px",
+        fontWeight: "500",
+      }}
+    >
+      CLOSE
+    </Button>
+  </DialogActions>
+</Dialog>
+
+
+{/* ================= ADD BELOW ALL STYLES ================= */}
+
 
       {/* ================= CONFIRM MODAL ================= */}
       <Dialog open={!!confirmUser} onClose={() => setConfirmUser(null)}>
@@ -419,4 +515,18 @@ const viewBtn = {
   border: "none",
   borderRadius: "6px",
   cursor: "pointer",
+};
+
+const modalCard = {
+  background: "#ffffff",
+  borderRadius: "12px",
+  padding: "18px",
+  boxShadow: "0 8px 20px rgba(0,0,0,0.08)",
+};
+
+const modalHeading = {
+  color: "#1976D2",
+  fontSize: "28px",
+  fontWeight: "500",
+  marginBottom: "14px",
 };

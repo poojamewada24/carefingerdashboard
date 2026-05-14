@@ -514,19 +514,19 @@ export default function ProviderPayouts() {
                             p.pendingAmount >
                             0
                               ? "#f59e0b"
-                              : "#22c55e",
+                              : "#1976D2",
 
                           color:
                             "#fff",
 
                           padding:
-                            "4px 10px",
+                            "8px 25px",
 
                           borderRadius:
                             "20px",
 
                           fontSize:
-                            "12px",
+                            "15px",
                         }}
                       >
                         {p.pendingAmount >

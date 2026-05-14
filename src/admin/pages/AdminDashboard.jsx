@@ -211,7 +211,7 @@ export default function AdminDashboard() {
     <div
       style={{
         padding: "20px",
-        background: "#f5f7fb",
+        // background: "#f5f7fb",
         minHeight: "100vh",
       }}
     >
@@ -262,7 +262,7 @@ export default function AdminDashboard() {
 
             borderRadius: "8px",
 
-            background: "#ef4444",
+            background: "#1976D2",
 
             color: "#fff",
 
@@ -307,7 +307,7 @@ export default function AdminDashboard() {
 
         <p
           style={{
-            color: "#666",
+            color: "black",
           }}
         >
           {admin.email}
