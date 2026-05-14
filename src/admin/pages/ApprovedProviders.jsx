@@ -492,8 +492,7 @@ export default function ApprovedProviders() {
                       >
 
                         <img
-                          src={
-                            provider.profileImage
+                          src={provider.profileImage
                           }
                           alt="provider"
                           style={{
