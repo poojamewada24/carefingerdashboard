@@ -493,10 +493,7 @@ export default function ApprovedProviders() {
                       >
 
                         <img
-                          src={
-                            provider.profileImage
-                              ? `http://localhost:5050/${provider.profileImage}`
-                              : "https://via.placeholder.com/50"
+                          src={provider.profileImage
                           }
                           alt="provider"
                           style={{
