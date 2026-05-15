@@ -78,7 +78,11 @@ export default function AllBookings() {
   return (
     <div style={{ padding: "20px" }}>
 
-      <h2 style={{ marginBottom: "10px" }}>
+      <h2 style={{
+          marginBottom:"10px",
+          fontWeight: "500",
+          fontSize: "34px",
+        }}>
         All Bookings
       </h2>
 

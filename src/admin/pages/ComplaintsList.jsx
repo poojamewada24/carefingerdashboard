@@ -59,10 +59,16 @@ export default function ComplaintsList() {
   }, []);
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div style={{ padding: "20px",
+      fontSize: "34px",
+      fontWeight: "500",
+     }}>
       <h2>Complaints Management</h2>
 
-      <div className="table-container">
+      <div className="table-container"
+        style={{
+    marginTop: "30px",
+  }}>
         {loading ? (
           <p>Loading...</p>
         ) : (
@@ -109,9 +115,43 @@ export default function ComplaintsList() {
                   <td>{c.status}</td>
 
                   <td>
-                    <button onClick={() => navigate(`/admin/complaint/${c.rideNumber}`)}>
+                    {/* <button onClick={() => navigate(`/admin/complaint/${c.rideNumber}`)}>
                       👁
-                    </button>
+                    </button> */}
+                      <button
+    onClick={() => navigate(`/admin/complaint/${c.rideNumber}`)}
+    style={{
+      
+      border: "none",
+      padding: "10px 16px",
+      background: "#1976d2",
+      borderRadius: "8px",
+      cursor: "pointer",
+      fontSize: "18px",
+      fontWeight: "600",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "6px",
+      minWidth: "80px",
+      height: "42px",
+      boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
+    }}
+  >
+   <img
+  src="/view.png"
+  alt="img"
+  style={{
+    width: "20px",
+    height: "20px",
+    objectFit: "contain",
+    cursor: "pointer",
+     filter: "brightness(0) invert(1)",
+    
+  }}
+/>
+
+                 </button>
                   </td>
                 </tr>
               ))}

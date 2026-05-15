@@ -185,9 +185,16 @@ export default function PatientList() {
 
   // ================= UI =================
   return (
-    <div style={{ padding: "20px" }}>
+    <div style={{  }}>
       {/* ================= TITLE ================= */}
-      <h2 style={{ marginBottom: "20px" }}>Patients Dashboard</h2>
+      <h2  style={{
+              marginBottom: "10px",
+              marginTop: "10px",
+              fontSize: "34px",
+              fontWeight: "500",
+            }}>
+        Patients Dashboard
+      </h2>
 
       {/* ================= SEARCH ================= */}
       <input
@@ -301,34 +308,45 @@ export default function PatientList() {
                   </td> */}
 
                   <td style={tdStyle}>
-  <button
-    onClick={() => handleViewUser(user._id)}
-    style={{
-      ...viewBtn,
-      padding: "12px 22px",
-      fontSize: "16px",
-      fontWeight: "600",
-      minWidth: "120px",
-      borderRadius: "8px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      background: "#1976D2",
-      gap: "8px",
-    }}
-  >
-    <span
-      style={{
-        fontSize: "22px",
-        lineHeight: "1",
-      }}
-    >
-      👁️
-    </span>
+                    <button
+                      onClick={() => handleViewUser(user._id)}
+                      style={{
+                        ...viewBtn,
+                        padding: "12px 22px",
+                        fontSize: "16px",
+                        fontWeight: "600",
+                        minWidth: "120px",
+                        borderRadius: "8px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        background: "#1976D2",
+                        // background: "#fff",
+                        gap: "8px",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: "22px",
+                          lineHeight: "1",
+                        }}
+                      >
+                        <img
+                          src="/view.png"
+                          alt="img"
+                          style={{
+                            width: "20px",
+                            height: "20px",
+                            objectFit: "contain",
+                            cursor: "pointer",
+                            filter: "brightness(0) invert(1)",
+                          }}
+                        />
+                      </span>
 
-    <span>View</span>
-  </button>
-</td>
+                      {/* <span>View</span> */}
+                    </button>
+                  </td>
                 </tr>
               );
             })}
@@ -336,138 +354,199 @@ export default function PatientList() {
         </table>
       </div>
 
-      
-     
-
       {/* ================= USER DETAIL MODAL ================= */}
-<Dialog
-  open={!!selectedPatient}
-  onClose={() => setSelectedPatient(null)}
-  fullWidth
-  maxWidth="md"
-  PaperProps={{
-    sx: {
-      borderRadius: "8px",
-      overflow: "hidden",
-      boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
-    },
-  }}
->
-  {/* HEADER */}
-  <DialogTitle
-    sx={{
-      background: "#1976D2",
-      color: "#fff",
-      textAlign: "center",
-      fontSize: "32px",
-      fontWeight: "500",
-      py: 2.5,
-    }}
-  >
-    User Full Details
-  </DialogTitle>
-
-  {/* BODY */}
-  <DialogContent
-    sx={{
-      background: "#eef3f8",
-      padding: "24px",
-    }}
-  >
-    {selectedPatient && (
-      <div
-        style={{
-          display: "grid",
-          gap: "18px",
+      <Dialog
+        open={!!selectedPatient}
+        onClose={() => setSelectedPatient(null)}
+        fullWidth
+        maxWidth="md"
+        PaperProps={{
+          sx: {
+            borderRadius: "10px",
+            overflow: "hidden",
+            boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
+          },
         }}
       >
-        {/* BASIC INFO */}
-        <div style={modalCard}>
-          <h3 style={modalHeading}>Basic Info</h3>
+        {/* HEADER */}
+        <DialogTitle
+          sx={{
+            background: "#1976D2",
+            color: "#fff",
+            fontSize: "22px",
+            fontWeight: "700",
+            py: 2.5,
+            px: 3,
+          }}
+        >
+          👤 User Full Details
+        </DialogTitle>
 
-          <p><b>Name:</b> {selectedPatient.name}</p>
-          <p><b>Email:</b> {selectedPatient.email}</p>
-          <p><b>Phone:</b> {selectedPatient.phoneNumber}</p>
-        </div>
+        {/* BODY */}
+        <DialogContent
+          dividers
+          sx={{
+            background: "#eef3f8",
+            p: 3,
+            maxHeight: "70vh",
+            overflowY: "auto",
+          }}
+        >
+          {selectedPatient && (
+            <div
+              style={{
+                display: "grid",
+                gap: "18px",
+              }}
+            >
+              {/* GRID 2 */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
+                  gap: "18px",
+                }}
+              >
+                {/* BASIC INFO */}
+                <div style={modalCard}>
+                  {/* <h style={modalHeading , fontWeight: "600",}>
+              👤 Basic Info
+            </h> */}
+                  <h3
+                    style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}
+                  >
+                    👤 Basic Info
+                  </h3>
 
-        {/* STATUS INFO */}
-        <div style={modalCard}>
-          <h3 style={modalHeading}>Status Info</h3>
+                  <p>
+                    <b>Name:</b> {selectedPatient.name}
+                  </p>
 
-          <p><b>Status:</b> {selectedPatient.status}</p>
+                  <p>
+                    <b>Email:</b> {selectedPatient.email}
+                  </p>
 
-          <p>
-            <b>Online:</b>{" "}
-            {isUserOnline(selectedPatient)
-              ? "Online"
-              : "Offline"}
-          </p>
+                  <p>
+                    <b>Phone:</b> {selectedPatient.phoneNumber}
+                  </p>
+                </div>
 
-          <p>
-            <b>Verified:</b>{" "}
-            {selectedPatient.isVerified
-              ? "Yes"
-              : "No"}
-          </p>
-        </div>
+                {/* STATUS INFO */}
+                <div style={modalCard}>
+                  <h3
+                    style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}
+                  >
+                    🟢 Status Info
+                  </h3>
 
-        {/* WALLET INFO */}
-        <div style={modalCard}>
-          <h3 style={modalHeading}>Wallet Info</h3>
+                  <p>
+                    <b>Status:</b> {selectedPatient.status}
+                  </p>
 
-          <p>
-            <b>Wallet Balance:</b> ₹
-            {selectedPatient.walletBalance}
-          </p>
+                  <p>
+                    <b>Online:</b>{" "}
+                    {isUserOnline(selectedPatient) ? "Online" : "Offline"}
+                  </p>
 
-          <p>
-            <b>Total Used:</b> ₹
-            {selectedPatient.totalUsed}
-          </p>
+                  <p>
+                    <b>Verified:</b> {selectedPatient.isVerified ? "Yes" : "No"}
+                  </p>
+                </div>
+              </div>
 
-          <p>
-            <b>Total Recharge:</b> ₹
-            {selectedPatient.totalRecharge}
-          </p>
-        </div>
+              {/* GRID 2 */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
+                  gap: "18px",
+                }}
+              >
+                {/* WALLET */}
+                <div style={modalCard}>
+                  <h3
+                    style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}
+                  >
+                    💰 Wallet Info
+                  </h3>
 
-        {/* BOOKING INFO */}
-        <div style={modalCard}>
-          <h3 style={modalHeading}>Booking Info</h3>
+                  <p>
+                    <b>Wallet Balance:</b> ₹{selectedPatient.walletBalance}
+                  </p>
 
-          <p>
-            <b>Total Bookings:</b>{" "}
-            {selectedPatient.totalBookings}
-          </p>
-        </div>
-      </div>
-    )}
-  </DialogContent>
+                  <p>
+                    <b>Total Used:</b> ₹{selectedPatient.totalUsed}
+                  </p>
 
-  {/* FOOTER */}
-  <DialogActions
-    sx={{
-      background: "#fff",
-      padding: "16px 24px",
-      justifyContent: "flex-end",
-    }}
-  >
-    <Button
-      onClick={() => setSelectedPatient(null)}
-      sx={{
-        color: "#1976D2",
-        fontSize: "18px",
-        fontWeight: "500",
-      }}
-    >
-      CLOSE
-    </Button>
-  </DialogActions>
-</Dialog>
+                  <p>
+                    <b>Total Recharge:</b> ₹{selectedPatient.totalRecharge}
+                  </p>
+                </div>
 
+                {/* BOOKING */}
+                <div style={modalCard}>
+                  <h3
+                    style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}
+                  >
+                    📘 Booking Info
+                  </h3>
 
-{/* ================= ADD BELOW ALL STYLES ================= */}
+                  <p>
+                    <b>Total Bookings:</b> {selectedPatient.totalBookings}
+                  </p>
 
+                  <p>
+                    <b>City:</b> {selectedPatient.city || "N/A"}
+                  </p>
+
+                  <p>
+                    <b>State:</b> {selectedPatient.state || "N/A"}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+
+        {/* FOOTER */}
+        <DialogActions
+          sx={{
+            background: "#fff",
+            px: 3,
+            py: 2,
+          }}
+        >
+          <Button
+            variant="contained"
+            onClick={() => setSelectedPatient(null)}
+            sx={{
+              background: "#1976D2",
+              px: 4,
+              borderRadius: "8px",
+            }}
+          >
+            CLOSE
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* ================= ADD BELOW ALL STYLES ================= */}
 
       {/* ================= CONFIRM MODAL ================= */}
       <Dialog open={!!confirmUser} onClose={() => setConfirmUser(null)}>
@@ -519,14 +598,15 @@ const viewBtn = {
 
 const modalCard = {
   background: "#ffffff",
-  borderRadius: "12px",
-  padding: "18px",
-  boxShadow: "0 8px 20px rgba(0,0,0,0.08)",
+  borderRadius: "14px",
+  padding: "20px",
+  boxShadow: "0 6px 18px rgba(0,0,0,0.08)",
 };
 
 const modalHeading = {
   color: "#1976D2",
-  fontSize: "28px",
+  fontSize: "24px",
   fontWeight: "500",
+  marginTop: "0",
   marginBottom: "14px",
 };

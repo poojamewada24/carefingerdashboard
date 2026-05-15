@@ -92,7 +92,20 @@ export default function Sidebar({ isOpen }) {
     <div className={`sidebar ${isOpen ? 'open' : 'closed'}`}>
       <div className="sidebar-header">
         <div className="logo">
-          {isOpen && <span className="logo-text">CareFinger Admin</span>}
+          {isOpen && <span className="logo-text">
+            {/* <img src="/May_13finger-bg.png" alt="" style={}/> */}
+
+            <img
+  src="/May_13finger-bg.png"
+  alt=""
+  style={{
+    width: "45px",
+    height: "45px",
+    objectFit: "cover",
+    marginLeft: "60px",
+  }}
+/>
+            </span>}
         </div>
       </div>
 

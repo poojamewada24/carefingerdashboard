@@ -32,29 +32,53 @@ import {
 
 export default function CompanySetting() {
   // =====================================================
-  // COMMON STYLE
+  // INPUT STYLE
   // =====================================================
 
   const inputStyle = {
+    variant: "outlined",
+
     InputLabelProps: {
       shrink: true,
     },
 
     sx: {
+      // ================= ROOT =================
       "& .MuiOutlinedInput-root": {
-        borderRadius: "12px",
-        background: "#fff",
-        marginTop: "6px", // 🔥 line ke niche proper spacing
+        borderRadius: "8px",
+        backgroundColor: "#fff",
+        marginTop: "4px",
+
+        // 🔥 SINGLE BORDER
+        "& fieldset": {
+          border: "1px solid #d1d5db",
+        },
+
+        "&:hover fieldset": {
+          border: "1px solid #9ca3af",
+        },
+
+        "&.Mui-focused fieldset": {
+          border: "1px solid #111827",
+        },
       },
 
+      // ================= LABEL =================
       "& .MuiInputLabel-root": {
-        background: "#fff",
-        padding: "0 6px",
         color: "#6b7280",
+        backgroundColor: "#fff",
+        padding: "0 5px",
+        fontSize: "14px",
       },
 
       "& .MuiInputLabel-shrink": {
-        transform: "translate(14px, -9px) scale(0.85)",
+        transform:
+          "translate(14px, -8px) scale(0.85)",
+      },
+
+      // ================= INPUT =================
+      "& .MuiInputBase-input": {
+        padding: "14px",
       },
     },
   };
@@ -64,7 +88,9 @@ export default function CompanySetting() {
   // =====================================================
 
   const [loading, setLoading] = useState(false);
+
   const [open, setOpen] = useState(false);
+
   const [message, setMessage] = useState("");
 
   const [form, setForm] = useState({
@@ -103,7 +129,10 @@ export default function CompanySetting() {
         setForm(data.data);
       }
     } catch (error) {
-      console.error("SETTINGS ERROR:", error);
+      console.error(
+        "SETTINGS ERROR:",
+        error
+      );
     } finally {
       setLoading(false);
     }
@@ -149,7 +178,10 @@ export default function CompanySetting() {
         setOpen(true);
       }
     } catch (error) {
-      console.error("UPDATE ERROR:", error);
+      console.error(
+        "UPDATE ERROR:",
+        error
+      );
     } finally {
       setLoading(false);
     }
@@ -160,8 +192,14 @@ export default function CompanySetting() {
   // =====================================================
 
   return (
-    <div style={{ padding: "25px" }}>
-      {/* HEADER */}
+    <div
+      style={{
+        padding: "25px",
+        background: "#f3f4f6",
+        minHeight: "100vh",
+      }}
+    >
+      {/* ================= HEADER ================= */}
 
       <div
         style={{
@@ -173,8 +211,8 @@ export default function CompanySetting() {
       >
         <div
           style={{
-            width: "55px",
-            height: "55px",
+            width: "60px",
+            height: "60px",
             borderRadius: "14px",
             background:
               "linear-gradient(135deg,#111827,#1f2937)",
@@ -192,7 +230,8 @@ export default function CompanySetting() {
             style={{
               margin: 0,
               color: "#111827",
-              fontSize: "28px",
+              fontSize: "34px",
+              fontWeight: "600",
             }}
           >
             Company Settings
@@ -202,6 +241,7 @@ export default function CompanySetting() {
             style={{
               color: "#6b7280",
               marginTop: "5px",
+              fontWeight: "500",
             }}
           >
             Manage pricing, support,
@@ -210,7 +250,7 @@ export default function CompanySetting() {
         </div>
       </div>
 
-      {/* ALERT */}
+      {/* ================= ALERT ================= */}
 
       <Alert
         severity="warning"
@@ -220,15 +260,12 @@ export default function CompanySetting() {
           borderRadius: "12px",
         }}
       >
-        <b>Maintenance Mode:</b>{" "}
-        If enabled, users will not be able
-        to use the app normally.
-        Booking, login and services can be
-        temporarily blocked during server
-        maintenance or updates.
+        <b>Maintenance Mode:</b> If enabled,
+        users will not be able to use the
+        app normally.
       </Alert>
 
-      {/* MAIN CARD */}
+      {/* ================= MAIN CARD ================= */}
 
       <div
         style={{
@@ -236,10 +273,10 @@ export default function CompanySetting() {
           borderRadius: "20px",
           padding: "30px",
           boxShadow:
-            "0 15px 40px rgba(0,0,0,0.08)",
+            "0 10px 30px rgba(0,0,0,0.08)",
         }}
       >
-        {/* TITLE */}
+        {/* ================= TITLE ================= */}
 
         <div
           style={{
@@ -258,19 +295,20 @@ export default function CompanySetting() {
             style={{
               margin: 0,
               color: "#111827",
+              fontWeight: "600",
             }}
           >
             Company Information
           </h2>
         </div>
 
-        {/* GRID */}
+        {/* ================= GRID ================= */}
 
         <div
           style={{
             display: "grid",
             gridTemplateColumns:
-              "repeat(auto-fit, minmax(280px, 1fr))",
+              "repeat(auto-fit,minmax(280px,1fr))",
             gap: "20px",
           }}
         >
@@ -304,9 +342,9 @@ export default function CompanySetting() {
           <TextField
             {...inputStyle}
             fullWidth
+            type="number"
             label="Client Rate Per Minute"
             name="clientRatePerMinute"
-            type="number"
             value={form.clientRatePerMinute}
             onChange={handleChange}
           />
@@ -314,9 +352,9 @@ export default function CompanySetting() {
           <TextField
             {...inputStyle}
             fullWidth
+            type="number"
             label="Provider Rate Per Minute"
             name="providerRatePerMinute"
-            type="number"
             value={form.providerRatePerMinute}
             onChange={handleChange}
           />
@@ -324,9 +362,9 @@ export default function CompanySetting() {
           <TextField
             {...inputStyle}
             fullWidth
+            type="number"
             label="Minimum Wallet Balance"
             name="minimumWalletBalance"
-            type="number"
             value={form.minimumWalletBalance}
             onChange={handleChange}
           />
@@ -334,9 +372,9 @@ export default function CompanySetting() {
           <TextField
             {...inputStyle}
             fullWidth
+            type="number"
             label="GST Percentage"
             name="gstPercentage"
-            type="number"
             value={form.gstPercentage}
             onChange={handleChange}
           />
@@ -344,9 +382,9 @@ export default function CompanySetting() {
           <TextField
             {...inputStyle}
             fullWidth
+            type="number"
             label="Platform Fee"
             name="platformFee"
-            type="number"
             value={form.platformFee}
             onChange={handleChange}
           />
@@ -388,9 +426,9 @@ export default function CompanySetting() {
           />
         </div>
 
-        {/* ADDRESS */}
+        {/* ================= ADDRESS ================= */}
 
-        <div style={{ marginTop: "25px" }}>
+        <div style={{ marginTop: "24px" }}>
           <TextField
             {...inputStyle}
             fullWidth
@@ -403,7 +441,7 @@ export default function CompanySetting() {
           />
         </div>
 
-        {/* MAINTENANCE */}
+        {/* ================= MAINTENANCE ================= */}
 
         <div
           style={{
@@ -438,6 +476,7 @@ export default function CompanySetting() {
                 }}
               >
                 <Wrench size={18} />
+
                 <b>Maintenance Mode</b>
               </div>
 
@@ -448,8 +487,8 @@ export default function CompanySetting() {
                   fontSize: "14px",
                 }}
               >
-                Temporarily disable
-                user access to app
+                Temporarily disable user
+                access to app
               </p>
             </div>
 
@@ -473,7 +512,7 @@ export default function CompanySetting() {
           </div>
         </div>
 
-        {/* SAVE BUTTON */}
+        {/* ================= SAVE BUTTON ================= */}
 
         <div style={{ marginTop: "30px" }}>
           <Button
@@ -485,13 +524,11 @@ export default function CompanySetting() {
             }
             style={{
               background:
-                "linear-gradient(135deg,#111827,#1f2937)",
-              padding:
-                "13px 35px",
+                "",
+              padding: "13px 35px",
               borderRadius: "12px",
               fontWeight: "700",
-              textTransform:
-                "none",
+              textTransform: "none",
               fontSize: "15px",
             }}
           >
@@ -507,7 +544,7 @@ export default function CompanySetting() {
         </div>
       </div>
 
-      {/* SUCCESS DIALOG */}
+      {/* ================= SUCCESS DIALOG ================= */}
 
       <Dialog
         open={open}

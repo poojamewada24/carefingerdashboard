@@ -90,6 +90,8 @@ export default function Transactions() {
         <h2
           style={{
             margin: 0,
+            fontSize: "34px",
+            fontWeight: "500",
           }}
         >
           Transactions
@@ -279,7 +281,7 @@ export default function Transactions() {
                   </td>
 
                   <td style={tdStyle}>
-                    <button
+                    {/* <button
                       onClick={() => setSelected(t)}
                       style={{
                         border: "none",
@@ -293,7 +295,42 @@ export default function Transactions() {
                       }}
                     >
                       View
-                    </button>
+                    </button> */}
+
+                           <button
+    onClick={() => setSelected(t)}
+    style={{
+      
+      border: "none",
+      padding: "10px 16px",
+      background: "#1976d2",
+      borderRadius: "8px",
+      cursor: "pointer",
+      fontSize: "18px",
+      fontWeight: "600",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "6px",
+      minWidth: "80px",
+      height: "42px",
+      boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
+    }}
+  >
+   <img
+  src="/view.png"
+  alt="img"
+  style={{
+    width: "20px",
+    height: "20px",
+    objectFit: "contain",
+    cursor: "pointer",
+     filter: "brightness(0) invert(1)",
+    
+  }}
+/>
+
+                 </button>
                   </td>
                 </tr>
               ))
@@ -304,15 +341,16 @@ export default function Transactions() {
 
       {/* ================= MODAL ================= */}
 
-      <Dialog
+   <Dialog
   open={!!selected}
   onClose={() => setSelected(null)}
   fullWidth
   maxWidth="md"
   PaperProps={{
     sx: {
-      borderRadius: "14px",
+      borderRadius: "10px",
       overflow: "hidden",
+      boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
     },
   }}
 >
@@ -321,198 +359,285 @@ export default function Transactions() {
     sx={{
       background: "#1976D2",
       color: "#fff",
-      textAlign: "center",
-      fontSize: "34px",
-      fontWeight: "500",
-      py: 3,
+      fontSize: "22px",
+      fontWeight: "700",
+      py: 2.5,
+      px: 3,
     }}
   >
-    Transaction Details
+    💳 Transaction Details
   </DialogTitle>
 
-  {/* CONTENT */}
+  {/* BODY */}
   <DialogContent
     dividers
     sx={{
       background: "#eef3f8",
+      p: 3,
       maxHeight: "70vh",
       overflowY: "auto",
-      p: 3,
     }}
   >
     {selected && (
-      <>
-        {/* BASIC INFO */}
-        <div style={detailCard}>
-          <h2 style={sectionTitle}>
-            Basic Info
-          </h2>
+      <div
+        style={{
+          display: "grid",
+          gap: "18px",
+        }}
+      >
+        {/* GRID 1 */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fit,minmax(280px,1fr))",
+            gap: "18px",
+          }}
+        >
+          {/* BASIC INFO */}
+          <div style={modalCard}>
+            {/* <h3 style={modalHeading}> */}
+            <h3 style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}>
+              📌 Basic Info
+            </h3>
 
-          <p>
-            <b>Booking ID:</b>{" "}
-            {selected?._id}
-          </p>
+            <p>
+              <b>Booking ID:</b>{" "}
+              {selected?._id}
+            </p>
 
-          <p>
-            <b>Status:</b>{" "}
-            {selected?.status}
-          </p>
+            <p>
+              <b>Status:</b>{" "}
+              {selected?.status}
+            </p>
 
-          <p>
-            <b>Created At:</b>{" "}
-            {new Date(
-              selected?.createdAt
-            ).toLocaleString()}
-          </p>
+            <p>
+              <b>Created At:</b>{" "}
+              {selected?.createdAt
+                ? new Date(
+                    selected.createdAt
+                  ).toLocaleString()
+                : "N/A"}
+            </p>
+          </div>
+
+          {/* PATIENT INFO */}
+          <div style={modalCard}>
+            <h3 style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}>
+              👤 Patient Info
+            </h3>
+
+            <p>
+              <PersonIcon
+                fontSize="small"
+                sx={{
+                  verticalAlign:
+                    "middle",
+                  mr: 1,
+                }}
+              />
+              <b>Patient:</b>{" "}
+              {
+                selected?.patientId
+                  ?.name
+              }
+            </p>
+
+            <p>
+              <b>Patient Phone:</b>{" "}
+              {
+                selected?.patientId
+                  ?.phoneNumber
+              }
+            </p>
+          </div>
         </div>
 
-        {/* PATIENT INFO */}
-        <div style={detailCard}>
-          <h2 style={sectionTitle}>
-            Patient Info
-          </h2>
+        {/* GRID 2 */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fit,minmax(280px,1fr))",
+            gap: "18px",
+          }}
+        >
+          {/* PROVIDER INFO */}
+          <div style={modalCard}>
+            <h3 style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}>
+              🏥 Provider Info
+            </h3>
 
-          <p>
-            <PersonIcon fontSize="small" />{" "}
-            <b>Patient:</b>{" "}
-            {
-              selected?.patientId
-                ?.name
-            }
-          </p>
+            <p>
+              <LocalHospitalIcon
+                fontSize="small"
+                sx={{
+                  verticalAlign:
+                    "middle",
+                  mr: 1,
+                }}
+              />
+              <b>Provider:</b>{" "}
+              {
+                selected?.providerId
+                  ?.name
+              }
+            </p>
 
-          <p>
-            <b>Patient Phone:</b>{" "}
-            {
-              selected?.patientId
-                ?.phoneNumber
-            }
-          </p>
+            <p>
+              <b>Provider Phone:</b>{" "}
+              {
+                selected?.providerId
+                  ?.phone
+              }
+            </p>
+          </div>
+
+          {/* PAYMENT INFO */}
+          <div style={modalCard}>
+            <h3 style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}>
+              💰 Payment Info
+            </h3>
+
+            <p>
+              <CurrencyRupeeIcon
+                fontSize="small"
+                sx={{
+                  verticalAlign:
+                    "middle",
+                  mr: 1,
+                }}
+              />
+              <b>Total Paid:</b> ₹
+              {formatMoney(
+                selected?.clientAmount
+              )}
+            </p>
+
+            <p>
+              <b>Provider Earned:</b> ₹
+              {formatMoney(
+                selected?.providerAmount
+              )}
+            </p>
+
+            <p>
+              <b>Platform Profit:</b> ₹
+              {formatMoney(
+                selected?.profit
+              )}
+            </p>
+
+            <p>
+              <b>Rate Per Minute:</b> ₹
+              {formatMoney(
+                selected?.ratePerMinute
+              )}
+            </p>
+          </div>
         </div>
 
-        {/* PROVIDER INFO */}
-        <div style={detailCard}>
-          <h2 style={sectionTitle}>
-            Provider Info
-          </h2>
+        {/* GRID 3 */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fit,minmax(280px,1fr))",
+            gap: "18px",
+          }}
+        >
+          {/* TIME INFO */}
+          <div style={modalCard}>
+            <h3 style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}>
+              ⏰ Time Info
+            </h3>
 
-          <p>
-            <LocalHospitalIcon fontSize="small" />{" "}
-            <b>Provider:</b>{" "}
-            {
-              selected?.providerId
-                ?.name
-            }
-          </p>
+            <p>
+              <b>Duration:</b>{" "}
+              {selected?.duration} Min
+            </p>
 
-          <p>
-            <b>Provider Phone:</b>{" "}
-            {
-              selected?.providerId
-                ?.phone
-            }
-          </p>
+            <p>
+              <b>Start Time:</b>{" "}
+              {selected?.startTime
+                ? new Date(
+                    selected.startTime
+                  ).toLocaleString()
+                : "N/A"}
+            </p>
+
+            <p>
+              <b>End Time:</b>{" "}
+              {selected?.endTime
+                ? new Date(
+                    selected.endTime
+                  ).toLocaleString()
+                : "N/A"}
+            </p>
+          </div>
+
+          {/* VERIFICATION */}
+          <div style={modalCard}>
+            <h3 style={{
+                      ...modalHeading,
+                      fontWeight: "350",
+                      fontSize: "20px",
+                    }}>
+              🔐 Verification
+            </h3>
+
+            <p>
+              <b>OTP Verified:</b>{" "}
+              {selected?.isOtpVerified
+                ? "Yes"
+                : "No"}
+            </p>
+          </div>
         </div>
-
-        {/* PAYMENT INFO */}
-        <div style={detailCard}>
-          <h2 style={sectionTitle}>
-            Payment Info
-          </h2>
-
-          <p>
-            <CurrencyRupeeIcon fontSize="small" />{" "}
-            <b>Total Paid:</b> ₹
-            {formatMoney(
-              selected?.clientAmount
-            )}
-          </p>
-
-          <p>
-            <b>Provider Earned:</b> ₹
-            {formatMoney(
-              selected?.providerAmount
-            )}
-          </p>
-
-          <p>
-            <b>Platform Profit:</b> ₹
-            {formatMoney(
-              selected?.profit
-            )}
-          </p>
-
-          <p>
-            <b>Rate Per Minute:</b> ₹
-            {formatMoney(
-              selected?.ratePerMinute
-            )}
-          </p>
-        </div>
-
-        {/* TIME INFO */}
-        <div style={detailCard}>
-          <h2 style={sectionTitle}>
-            Time Info
-          </h2>
-
-          <p>
-            <b>Duration:</b>{" "}
-            {selected?.duration} Min
-          </p>
-
-          <p>
-            <b>Start Time:</b>{" "}
-            {new Date(
-              selected?.startTime
-            ).toLocaleString()}
-          </p>
-
-          <p>
-            <b>End Time:</b>{" "}
-            {new Date(
-              selected?.endTime
-            ).toLocaleString()}
-          </p>
-        </div>
-
-        {/* VERIFICATION */}
-        <div style={detailCard}>
-          <h2 style={sectionTitle}>
-            Verification
-          </h2>
-
-          <p>
-            <b>OTP Verified:</b>{" "}
-            {selected?.isOtpVerified
-              ? "Yes"
-              : "No"}
-          </p>
-        </div>
-      </>
+      </div>
     )}
   </DialogContent>
 
   {/* FOOTER */}
   <DialogActions
     sx={{
+      background: "#fff",
       px: 3,
       py: 2,
-      background: "#fff",
     }}
   >
     <Button
+      variant="contained"
       onClick={() =>
         setSelected(null)
       }
       sx={{
-        color: "#1976D2",
-        fontSize: "18px",
-        fontWeight: "500",
-        textTransform: "uppercase",
+        background: "#1976D2",
+        px: 4,
+        borderRadius: "8px",
       }}
     >
-      Close
+      CLOSE
     </Button>
   </DialogActions>
 </Dialog>
@@ -559,21 +684,20 @@ const emptyStyle = {
   padding: "40px",
 };
 
-/* ================= STYLES ================= */
+{/* ================= STYLES ================= */}
 
-const detailCard = {
-  background: "#fff",
+const modalCard = {
+  background: "#ffffff",
   borderRadius: "14px",
-  padding: "22px",
-  marginBottom: "18px",
+  padding: "20px",
   boxShadow:
-    "0 6px 15px rgba(0,0,0,0.08)",
+    "0 6px 18px rgba(0,0,0,0.08)",
 };
 
-const sectionTitle = {
-  marginTop: 0,
-  marginBottom: "15px",
+const modalHeading = {
   color: "#1976D2",
-  fontSize: "32px",
+  fontSize: "20px",
   fontWeight: "500",
+  marginTop: "0",
+  marginBottom: "14px",
 };

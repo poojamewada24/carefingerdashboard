@@ -216,6 +216,8 @@ export default function ProviderPayouts() {
         <h2
           style={{
             margin: 0,
+            fontSize: "34px",
+            fontWeight: "500",
           }}
         >
           Provider Payouts

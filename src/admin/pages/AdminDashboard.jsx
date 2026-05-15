@@ -10,7 +10,6 @@ import {
 } from "../services/Serviceconnection.js";
 
 export default function AdminDashboard() {
-
   const navigate = useNavigate();
 
   // =====================================================
@@ -25,7 +24,6 @@ export default function AdminDashboard() {
   });
 
   const [stats, setStats] = useState({
-
     totalUsers: 0,
 
     totalProviders: 0,
@@ -49,75 +47,41 @@ export default function AdminDashboard() {
   // FETCH DASHBOARD
   // =====================================================
   const fetchDashboard = async () => {
-
     try {
-  
       setLoading(true);
-  
+
       // =====================================================
       // 🔥 SUMMARY API
       // =====================================================
-  
-      const summaryResponse =
-        await server_post_json(
-          dashboard_summary,
-          {}
-        );
-  
-      console.log(
-        "SUMMARY RESPONSE:",
-        summaryResponse
-      );
-  
+
+      const summaryResponse = await server_post_json(dashboard_summary, {});
+
+      console.log("SUMMARY RESPONSE:", summaryResponse);
+
       // 🔥 IMPORTANT FIX
-      const summaryData =
-        summaryResponse?.data;
-  
+      const summaryData = summaryResponse?.data;
+
       if (summaryData?.success) {
-  
-        setStats(
-          summaryData.data
-        );
+        setStats(summaryData.data);
       }
-  
+
       // =====================================================
       // 🔥 ANALYTICS API
       // =====================================================
-  
-      const analyticsResponse =
-        await server_post_json(
-          dashboard_analytics,
-          {}
-        );
-  
-      console.log(
-        "ANALYTICS RESPONSE:",
-        analyticsResponse
-      );
-  
+
+      const analyticsResponse = await server_post_json(dashboard_analytics, {});
+
+      console.log("ANALYTICS RESPONSE:", analyticsResponse);
+
       // 🔥 IMPORTANT FIX
-      const analyticsData =
-        analyticsResponse?.data;
-  
+      const analyticsData = analyticsResponse?.data;
+
       if (analyticsData?.success) {
-  
-        setAnalytics(
-  
-          Object.entries(
-            analyticsData.data || {}
-          )
-        );
+        setAnalytics(Object.entries(analyticsData.data || {}));
       }
-  
     } catch (error) {
-  
-      console.error(
-        "DASHBOARD ERROR:",
-        error
-      );
-  
+      console.error("DASHBOARD ERROR:", error);
     } finally {
-  
       setLoading(false);
     }
   };
@@ -127,9 +91,7 @@ export default function AdminDashboard() {
   // =====================================================
 
   useEffect(() => {
-
     fetchDashboard();
-
   }, [navigate]);
 
   // =====================================================
@@ -137,10 +99,7 @@ export default function AdminDashboard() {
   // =====================================================
 
   const handleLogout = () => {
-
-    localStorage.removeItem(
-      "admin_token"
-    );
+    localStorage.removeItem("admin_token");
 
     navigate("/admin/login");
   };
@@ -149,12 +108,7 @@ export default function AdminDashboard() {
   // STAT CARD
   // =====================================================
 
-  const StatCard = ({
-    title,
-    value,
-    color,
-  }) => {
-
+  const StatCard = ({ title, value, color }) => {
     return (
       <div
         style={{
@@ -164,11 +118,9 @@ export default function AdminDashboard() {
 
           padding: "20px",
 
-          boxShadow:
-            "0 10px 25px rgba(0,0,0,0.08)",
+          boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
 
-          borderLeft:
-            `6px solid ${color}`,
+          borderLeft: `6px solid ${color}`,
 
           transition: "0.3s",
 
@@ -181,7 +133,6 @@ export default function AdminDashboard() {
           justifyContent: "center",
         }}
       >
-
         <h4
           style={{
             marginBottom: "10px",
@@ -202,7 +153,6 @@ export default function AdminDashboard() {
         >
           {value}
         </h2>
-
       </div>
     );
   };
@@ -210,12 +160,11 @@ export default function AdminDashboard() {
   return (
     <div
       style={{
-        padding: "20px",
+        padding: "px",
         // background: "#f5f7fb",
         minHeight: "100vh",
       }}
     >
-
       {/* =====================================================
           HEADER
       ===================================================== */}
@@ -231,12 +180,13 @@ export default function AdminDashboard() {
           marginBottom: "20px",
         }}
       >
-
         <div>
-
           <h1
             style={{
-              marginBottom: "5px",
+              marginBottom: "10px",
+              marginTop: "10px",
+              fontSize: "34px",
+              fontWeight: "500",
             }}
           >
             CareFinger Admin Dashboard
@@ -244,17 +194,16 @@ export default function AdminDashboard() {
 
           <p
             style={{
-              color: "#666",
+              color: "black",
+              fontSize: "20px",
             }}
           >
             Real-time platform overview
           </p>
-
         </div>
 
         <button
           onClick={handleLogout}
-
           style={{
             padding: "10px 18px",
 
@@ -273,7 +222,6 @@ export default function AdminDashboard() {
         >
           Logout
         </button>
-
       </div>
 
       {/* =====================================================
@@ -290,19 +238,15 @@ export default function AdminDashboard() {
 
           marginBottom: "25px",
 
-          boxShadow:
-            "0 5px 15px rgba(0,0,0,0.05)",
+          boxShadow: "0 5px 15px rgba(0,0,0,0.05)",
         }}
       >
-
         <h2
           style={{
             marginBottom: "8px",
           }}
         >
-          Welcome,
-          {" "}
-          {admin.username}
+          Welcome, {admin.username}
         </h2>
 
         <p
@@ -312,7 +256,6 @@ export default function AdminDashboard() {
         >
           {admin.email}
         </p>
-
       </div>
 
       {/* =====================================================
@@ -320,20 +263,15 @@ export default function AdminDashboard() {
       ===================================================== */}
 
       {loading ? (
-
         <div
           style={{
             textAlign: "center",
             marginTop: "100px",
           }}
         >
-          <h2>
-            Loading dashboard...
-          </h2>
+          <h2>Loading dashboard...</h2>
         </div>
-
       ) : (
-
         <>
           {/* =====================================================
               STATS GRID
@@ -343,15 +281,13 @@ export default function AdminDashboard() {
             style={{
               display: "grid",
 
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(230px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
 
               gap: "18px",
 
               marginBottom: "30px",
             }}
           >
-
             <StatCard
               title="Total Users"
               value={stats.totalUsers}
@@ -399,7 +335,6 @@ export default function AdminDashboard() {
               value={`₹${stats.totalProfit.toFixed(2)}`}
               color="#059669"
             />
-
           </div>
 
           {/* =====================================================
@@ -414,11 +349,9 @@ export default function AdminDashboard() {
 
               padding: "20px",
 
-              boxShadow:
-                "0 5px 15px rgba(0,0,0,0.05)",
+              boxShadow: "0 5px 15px rgba(0,0,0,0.05)",
             }}
           >
-
             <h2
               style={{
                 marginBottom: "20px",
@@ -428,13 +361,9 @@ export default function AdminDashboard() {
             </h2>
 
             <div className="table-container">
-
               <table>
-
                 <thead>
-
                   <tr>
-
                     <th>Date</th>
 
                     <th>Bookings</th>
@@ -442,62 +371,33 @@ export default function AdminDashboard() {
                     <th>Revenue</th>
 
                     <th>Profit</th>
-
                   </tr>
-
                 </thead>
 
                 <tbody>
-
                   {analytics.length === 0 ? (
-
                     <tr>
-                      <td colSpan="4">
-                        No analytics found
-                      </td>
+                      <td colSpan="4">No analytics found</td>
                     </tr>
-
                   ) : (
+                    analytics.map(([date, item], index) => (
+                      <tr key={index}>
+                        <td>{date}</td>
 
-                    analytics.map(
-                      ([date, item], index) => (
+                        <td>{item.bookings}</td>
 
-                        <tr key={index}>
+                        <td>₹{item.revenue.toFixed(2)}</td>
 
-                          <td>
-                            {date}
-                          </td>
-
-                          <td>
-                            {item.bookings}
-                          </td>
-
-                          <td>
-                            ₹
-                            {item.revenue.toFixed(2)}
-                          </td>
-
-                          <td>
-                            ₹
-                            {item.profit.toFixed(2)}
-                          </td>
-
-                        </tr>
-                      )
-                    )
+                        <td>₹{item.profit.toFixed(2)}</td>
+                      </tr>
+                    ))
                   )}
-
                 </tbody>
-
               </table>
-
             </div>
-
           </div>
-
         </>
       )}
-
     </div>
   );
 }

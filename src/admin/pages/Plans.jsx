@@ -218,8 +218,11 @@ export default function Plans() {
       {/* HEADER */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
         <div>
-          <h1 style={{ margin: 0 }}>Plans Management</h1>
-          <p style={{ color: "#777" }}>Manage all subscription plans</p>
+          <h1 style={{ margin: "0",
+            fontSize: "34px",
+            fontWeight: "500",
+           }}>Plans Management</h1>
+          <p style={{ color: "#777", fontSize: "15px", fontWeight: "500", }}>Manage all subscription plans</p>
         </div>
 
         <Button

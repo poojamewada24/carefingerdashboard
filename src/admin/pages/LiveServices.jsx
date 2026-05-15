@@ -242,15 +242,23 @@ const getLocationName = async (
   }
 };
   return (
-    <div style={{ padding: "20px" }}>
+    <div style={{ padding: "20px",
+     
+      fontSize: "34px",
+      fontWeight: "500",
+     }}>
 
       <h2>Live Services</h2>
 
       {/* =====================================================
           TABLE
       ===================================================== */}
-      <div className="table-container">
-
+   
+           <div className="table-container "
+           style={{
+    marginTop: "30px",
+  }}
+           >
         <table>
 
           <thead>
@@ -329,6 +337,7 @@ const getLocationName = async (
       
       border: "none",
       padding: "10px 16px",
+      background: "#1976d2",
       borderRadius: "8px",
       cursor: "pointer",
       fontSize: "18px",
@@ -337,12 +346,24 @@ const getLocationName = async (
       alignItems: "center",
       justifyContent: "center",
       gap: "6px",
-      minWidth: "60px",
+      minWidth: "80px",
       height: "42px",
       boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
     }}
   >
-    👁
+   <img
+  src="/view.png"
+  alt="img"
+  style={{
+    width: "20px",
+    height: "20px",
+    objectFit: "contain",
+    cursor: "pointer",
+     filter: "brightness(0) invert(1)",
+    
+  }}
+/>
+
   </button>
 </td>
 
@@ -371,7 +392,7 @@ const getLocationName = async (
 
   <DialogTitle
     style={{
-      background: "#111827",
+      background: "#1976D2",
       color: "#fff",
       fontWeight: "700",
       fontSize: "22px",
@@ -807,7 +828,7 @@ const getLocationName = async (
       variant="contained"
 
       style={{
-        background: "#111827",
+        background: "#1976D2",
       }}
     >
       Close
